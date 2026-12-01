@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHM Bedding — Streamlined Modern Luxury Storefront</title>
-  <meta name="description" content="KHM Bedding: Streamlined modern luxury bedding, artisanal footwear, garments, and herbal elixirs. Flat Rs. 350 Trax COD across Pakistan." />
+  <title>KHM Bedding — Luxury E-Commerce Storefront</title>
+  <meta name="description" content="KHM Bedding: Luxury Egyptian cotton bedsheets, handmade baby shoes, cotton garments, Multani crafts &amp; desi organics. Flat Rs. 350 Trax COD across Pakistan." />
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -20,20 +20,17 @@
       theme: {
         extend: {
           colors: {
-            midnight: '#071426',
-            charcoal: '#030e20',
-            sapphire: '#0f1c2e',
+            cream: '#FAF8F5',
+            sand: '#F3EFEA',
+            charcoal: '#1E293B',
             gold: {
-              300: '#f6d88c',
-              400: '#e5b869',
-              500: '#d4af37',
-              600: '#c5a059',
-              700: '#a67c2e'
+              400: '#D4AF37',
+              500: '#B8860B',
+              600: '#9A6F04',
             }
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            cinzel: ['"Cinzel"', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
@@ -51,680 +48,406 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: #071426;
-      color: #f1f5f9;
+      background-color: #FAF8F5;
+      color: #1E293B;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      overflow-y: auto;
     }
-
-    .glass-panel {
-      background: rgba(15, 28, 46, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-    }
-    .glass-panel-hover:hover {
-      border-color: rgba(212, 175, 55, 0.6);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-    }
-
-    .gold-btn-primary {
-      background: linear-gradient(135deg, #f6d88c 0%, #d4af37 50%, #a67c2e 100%);
-      color: #071426;
-      font-weight: 700;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .gold-btn-primary:hover {
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .gold-btn-outline {
-      background: transparent;
-      color: #f6d88c;
-      border: 1px solid rgba(212, 175, 55, 0.5);
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E0D8;
       transition: all 0.25s ease;
     }
-    .gold-btn-outline:hover {
-      background: rgba(212, 175, 55, 0.12);
-      border-color: #d4af37;
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(30, 41, 59, 0.08);
+      border-color: #B8860B;
     }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #030e20; }
-    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.65); }
+    .cat-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      transition: all 0.25s ease;
+    }
+    .cat-card:hover {
+      border-color: #1E293B;
+      box-shadow: 0 10px 24px rgba(30, 41, 59, 0.08);
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-midnight">
+<body class="antialiased">
 
-  <!-- TOP DISPATCH NOTIFICATION TICKER -->
-  <div class="w-full bg-[#030e20] border-b border-gold-500/20 py-2 px-4 text-[11px] font-medium text-slate-300 flex items-center justify-between z-50 relative">
-    <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="w-full bg-charcoal text-white py-2 px-4 text-[11px] font-medium">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
-        <span class="tracking-wide">SOVEREIGN LOGISTICS ALERT: Flat Rs. 350 Trax Cash On Delivery (COD) to all provinces of Pakistan</span>
+        <span class="bg-gold-500 text-white px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">FLAT RS. 350 TRAX COD NATIONWIDE</span>
+        <span>Standard Delivery in 3-5 Working Days</span>
       </div>
-      <div class="hidden md:flex items-center gap-6 text-[10px] uppercase font-mono tracking-widest text-gold-400/90">
-        <span><i class="fa-solid fa-gem mr-1"></i> 100% Genuine Egyptian &amp; Artisan Craft</span>
-        <a href="https://wa.me/923049141244" target="_blank" class="hover:text-white transition-colors">
-          <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> Direct WhatsApp: 0304-9141244
+      <div class="flex items-center gap-4 text-[11px]">
+        <a href="https://wa.me/923049141244" target="_blank" class="hover:text-gold-400 transition-colors">
+          <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> WhatsApp: 03049141244
         </a>
+        <span class="hidden sm:inline text-slate-400">|</span>
+        <span class="hidden sm:inline text-slate-300">BESPOKE BRIDAL BEDDING</span>
       </div>
     </div>
   </div>
 
-  <!-- PERSISTENT TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 w-full bg-midnight/90 backdrop-blur-xl border-b border-gold-500/20 shadow-xl">
-    <div class="max-w-7xl mx-auto h-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
-      
-      <!-- Brand Wordmark -->
-      <a href="#hero-section" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-lg bg-sapphire border border-gold-500/40 flex items-center justify-center text-gold-400 group-hover:scale-105 transition-transform shadow-inner">
-          <span class="material-symbols-outlined text-2xl font-bold">bedroom_parent</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-cinzel text-lg tracking-[0.2em] font-bold text-white group-hover:text-gold-300 transition-colors">KHM BEDDING</span>
-          <span class="text-[8px] font-mono tracking-[0.3em] uppercase text-gold-500">Imperial Atelier</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-slate-300">
-        <a href="#hero-section" class="text-gold-400 border-b border-gold-400 pb-0.5">Home</a>
-        <a href="#departments" class="hover:text-gold-300 transition-colors">Departments</a>
-        <a href="#new-arrivals" class="hover:text-gold-300 transition-colors">New Arrivals</a>
-        <a href="#craftsmanship" class="hover:text-gold-300 transition-colors">Craftsmanship</a>
-        <a href="#patron-reviews" class="hover:text-gold-300 transition-colors">Reviews</a>
-      </nav>
-
-      <!-- Right Action Controls -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        <a href="https://wa.me/923049141244" target="_blank" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 text-xs font-semibold hover:bg-emerald-800 hover:text-white transition-all">
-          <i class="fa-brands fa-whatsapp text-sm"></i>
-          <span>03049141244</span>
+  <!-- HEADER & TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E0D8] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Logo, Search, Actions -->
+      <div class="h-16 flex items-center justify-between gap-4">
+        <a href="#" onclick="filterCategory('all')" class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal">KHM <span class="font-light">BEDDING</span></span>
+          <span class="text-[8px] tracking-[0.25em] uppercase text-gold-600 font-bold">COUTURE LIVING &amp; CRAFT</span>
         </a>
 
-        <!-- Imperial Bag Drawer Trigger -->
-        <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:border-gold-500/60 text-slate-200 text-xs uppercase tracking-wider font-semibold shadow-md transition-all">
-          <span class="material-symbols-outlined text-lg text-gold-400">shopping_bag</span>
-          <span class="hidden md:inline">Bag</span>
-          <span id="navCartCount" class="bg-gold-500 text-midnight text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">2</span>
-        </button>
+        <!-- Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search bridal sets, thread counts, organic care..." class="w-full pl-4 pr-10 py-2 rounded-full bg-cream border border-[#E5E0D8] text-xs focus:outline-none focus:border-charcoal" />
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-2.5 text-slate-400 text-xs"></i>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/923049141244" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-[#E5E0D8] text-xs font-semibold text-charcoal hover:border-charcoal transition-colors">
+            <i class="fa-brands fa-whatsapp text-emerald-600"></i>
+            <span>ORDER VIA WHATSAPP</span>
+          </a>
+          <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal text-white text-xs font-bold hover:bg-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-base">shopping_bag</span>
+            <span id="navCartCount" class="bg-gold-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
       </div>
+
+      <!-- Bottom Row: Prominent Collection Links (Tulips Style) -->
+      <nav class="flex items-center justify-start sm:justify-center gap-5 py-2.5 border-t border-[#F0ECE4] overflow-x-auto text-[11px] font-bold uppercase tracking-wider text-slate-600 whitespace-nowrap">
+        <button onclick="filterCategory('all')" class="nav-cat-btn text-charcoal border-b-2 border-charcoal pb-0.5">ALL</button>
+        <button onclick="filterCategory('bedsheets')" class="nav-cat-btn hover:text-charcoal transition-colors">LUXURY BEDSHEETS</button>
+        <button onclick="filterCategory('baby-shoes')" class="nav-cat-btn hover:text-charcoal transition-colors">BABY SHOES</button>
+        <button onclick="filterCategory('clothes')" class="nav-cat-btn hover:text-charcoal transition-colors">COTTON GARMENTS</button>
+        <button onclick="filterCategory('premium-clothes')" class="nav-cat-btn hover:text-charcoal transition-colors">PREMIUM COUTURE</button>
+        <button onclick="filterCategory('handmade-items')" class="nav-cat-btn hover:text-charcoal transition-colors">HANDMADE CRAFTS</button>
+        <button onclick="filterCategory('desi-product')" class="nav-cat-btn hover:text-charcoal transition-colors">DESI ORGANICS</button>
+        <button onclick="filterCategory('desi-phakki')" class="nav-cat-btn hover:text-charcoal transition-colors">HERBAL PHAKKI</button>
+      </nav>
     </div>
   </header>
 
-  <!-- 1. STREAMLINED HERO SECTION -->
-  <section id="hero-section" class="relative w-full py-20 lg:py-28 flex items-center overflow-hidden bg-charcoal border-b border-gold-500/20">
-    <div class="absolute inset-0 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none"></div>
-    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-      
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-gold-500/40 text-gold-300 text-xs font-semibold tracking-wider mb-6">
-        <span class="material-symbols-outlined text-sm text-gold-400">diamond</span>
-        <span>DREAM BIGGER WITH KHM BEDDING • IMPERIAL ATELIER</span>
-      </div>
-
-      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
-        Experience Luxury. <br />
-        <span class="italic font-normal bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200 bg-clip-text text-transparent">Sleep Beautifully.</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto font-light mt-6">
-        Discover premium bedding crafted to transform your bedchamber into a sanctuary of warmth and elegance. Hand-spun silk touch, 1000-thread Egyptian weaves, and ancestral wellness curated for royal living.
-      </p>
-
-      <!-- CTA Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-8">
-        <a href="#departments" class="px-8 py-3.5 rounded-full gold-btn-primary text-xs uppercase tracking-widest font-bold shadow-xl flex items-center gap-2">
-          <span>Explore Collections</span>
-          <span class="material-symbols-outlined text-sm font-bold">arrow_forward</span>
-        </a>
-        <a href="#new-arrivals" class="px-8 py-3.5 rounded-full gold-btn-outline text-xs uppercase tracking-widest font-bold flex items-center gap-2 backdrop-blur-md">
-          <span class="material-symbols-outlined text-sm">shopping_bag</span>
-          <span>Shop Bestsellers</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRUST VALUE PROPOSITIONS BAR -->
-  <section class="w-full bg-[#0a182d] border-b border-gold-500/20 py-6 relative z-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-      <div class="flex items-center gap-3 justify-center md:justify-start">
-        <div class="w-10 h-10 rounded-full bg-sapphire border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-          <i class="fa-solid fa-truck-fast"></i>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white uppercase tracking-wider">Trax Express COD</div>
-          <div class="text-[11px] text-slate-400">Flat Rs. 350 All Pakistan</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 justify-center md:justify-start">
-        <div class="w-10 h-10 rounded-full bg-sapphire border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-          <i class="fa-solid fa-box-open"></i>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white uppercase tracking-wider">Open-Box Inspection</div>
-          <div class="text-[11px] text-slate-400">Verify parcel before payment</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 justify-center md:justify-start">
-        <div class="w-10 h-10 rounded-full bg-sapphire border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-          <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white uppercase tracking-wider">Royal Concierge</div>
-          <div class="text-[11px] text-slate-400">WhatsApp 03049141244</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 justify-center md:justify-start">
-        <div class="w-10 h-10 rounded-full bg-sapphire border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-          <i class="fa-solid fa-rotate-left"></i>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white uppercase tracking-wider">Hassle-Free Return</div>
-          <div class="text-[11px] text-slate-400">7-Day royal exchange policy</div>
+  <!-- HERO BANNER -->
+  <section class="relative w-full h-[420px] sm:h-[480px] bg-charcoal overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1400&auto=format&fit=crop&q=85" alt="KHM Bedding Hero" class="w-full h-full object-cover opacity-55" />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-xl space-y-4 text-white">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-[10px] font-bold uppercase tracking-widest">NEW WINTER 2025 EDITION</span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+            Where <span class="italic font-normal text-gold-400">comfort</span> blooms.
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-light">
+            Discover the Fleur Satin Comforter &amp; Quilt Suite. 1000 Thread Count combed cotton, spun for whisper-soft winter nights across Pakistan.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="filterCategory('bedsheets')" class="px-6 py-3 rounded bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              SHOP COMFORTER SETS →
+            </button>
+            <a href="https://wa.me/923049141244" target="_blank" class="px-6 py-3 rounded bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              <i class="fa-brands fa-whatsapp mr-1"></i> WHATSAPP CATALOG
+            </a>
+          </div>
+          <div class="flex items-center gap-4 pt-2 text-[11px] text-slate-300">
+            <span><i class="fa-solid fa-truck-fast text-gold-400 mr-1"></i> Trax COD Flat Rs. 350</span>
+            <span><i class="fa-solid fa-certificate text-gold-400 mr-1"></i> 100% Export Satin</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. STREAMLINED DEPARTMENTS & CATEGORIES (NO DUPLICATION) -->
-  <section id="departments" class="w-full py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-gold-400 font-mono text-[10px] tracking-[0.25em] uppercase font-bold block mb-1">CONSOLIDATED CATALOG</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Departments &amp; Categories</h2>
-      <p class="text-xs sm:text-sm text-slate-300 mt-2 font-light">Select any domain to view authentic curated inventory. Fast Rs. 350 Trax COD nationwide.</p>
-      
-      <!-- Department Pills -->
-      <div class="flex items-center justify-center gap-2 flex-wrap mt-6">
-        <button onclick="filterDept('all')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-gold-500 text-midnight shadow-md">All (7)</button>
-        <button onclick="filterDept('bedsheets')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">1000TC Bedding</button>
-        <button onclick="filterDept('baby-shoes')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Baby Shoes</button>
-        <button onclick="filterDept('handmade-items')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Handmade Craft</button>
-        <button onclick="filterDept('clothes')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Casual Wear</button>
-        <button onclick="filterDept('premium-clothes')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Premium Couture</button>
-        <button onclick="filterDept('desi-product')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Desi Organic</button>
-        <button onclick="filterDept('desi-phakki')" class="dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Herbal Phakki</button>
-      </div>
-    </div>
-
-    <!-- 7 Consolidated Category Cards -->
-    <div id="departments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      
-      <!-- 1. Baby Shoes -->
-      <div data-cat="baby-shoes" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p2')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80" alt="Baby Shoes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[9px] font-bold uppercase border border-gold-500/30">BABY SHOES</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 2,450</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Baby Shoes &amp; Booties</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">Orthopedic soles, non-slip bottoms, and soft organic lambskin.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">18 In Stock</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 2. Handmade Heritage -->
-      <div data-cat="handmade-items" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p5')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600&auto=format&fit=crop&q=80" alt="Handmade Items" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[9px] font-bold uppercase border border-gold-500/30">HANDMADE CRAFT</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 4,200</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Handmade Heritage Items</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">Multani sheesha throws, heirloom Ralli quilts, and brass-inlaid chests.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">Multan Guild</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 3. Clothes -->
-      <div data-cat="clothes" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p3')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&auto=format&fit=crop&q=80" alt="Casual Wear" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[9px] font-bold uppercase border border-gold-500/30">CASUAL WEAR</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 3,200</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Clothes &amp; Casual Wear</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">240 GSM bio-washed combed tees, polos, and loungewear.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">Pima Cotton</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 4. Premium Clothes -->
-      <div data-cat="premium-clothes" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p4')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=600&auto=format&fit=crop&q=80" alt="Premium Clothes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[9px] font-bold uppercase border border-gold-500/30">PREMIUM COUTURE</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 8,500</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Premium Clothes &amp; Couture</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">Hand-loomed raw silk kurtas, tilla collar waistcoats, and stoles.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">Zari &amp; Resham</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 5. Luxury Bedsheets -->
-      <div data-cat="bedsheets" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p1')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&auto=format&fit=crop&q=80" alt="Bedsheets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-gold-500 text-midnight font-mono text-[9px] font-bold uppercase shadow-sm">1000TC BEDDING</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 8,900</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Luxury Bedsheets &amp; Duvets</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">1000TC Egyptian cotton with deep elastic pockets.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">Flagship Weave</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 6. Desi Organic -->
-      <div data-cat="desi-product" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p7')">
-        <div>
-          <div class="relative w-full h-44 rounded-xl overflow-hidden bg-charcoal mb-3 border border-gold-500/20">
-            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&auto=format&fit=crop&q=80" alt="Desi Organic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[9px] font-bold uppercase border border-gold-500/30">DESI ORGANIC</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 3,500</span>
-          </div>
-          <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors">Desi Organic Products</h3>
-          <p class="text-xs text-slate-400 mt-1 font-light line-clamp-2">Clay-pot cooked Bilona ghee, pure Sidr honey, and mustard oil.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs">
-          <span class="text-gold-400 font-mono text-[10px]">100% Pure</span>
-          <span class="text-slate-200 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">Quick View <i class="fa-solid fa-arrow-right text-[10px] text-gold-400"></i></span>
-        </div>
-      </div>
-
-      <!-- 7. Ancient Desi Phakki -->
-      <div data-cat="desi-phakki" class="dept-card glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between sm:col-span-2 lg:col-span-2" onclick="openProductModal('p6')">
-        <div class="flex flex-col sm:flex-row gap-4 items-center">
-          <div class="relative w-full sm:w-1/2 h-44 rounded-xl overflow-hidden bg-charcoal border border-gold-500/20 shrink-0">
-            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80" alt="Ancient Desi Phakki" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-500/90 text-midnight font-mono text-[9px] font-bold uppercase">HERBAL PHAKKI</span>
-            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-midnight/90 text-white font-mono text-[9px] font-bold border border-gold-500/30">Rs. 1,650</span>
-          </div>
-          <div class="space-y-2">
-            <h3 class="font-serif font-bold text-lg text-white group-hover:text-gold-300 transition-colors">Ancient Desi Phakki</h3>
-            <p class="text-xs text-slate-300 font-light leading-relaxed">14 Himalayan herbs &amp; rock salts ground using stone chakki.</p>
-            <div class="pt-2 flex items-center gap-3">
-              <span class="text-gold-400 font-mono text-[10px]">House Secret</span>
-              <button class="px-4 py-1.5 rounded-full gold-btn-primary text-[10px] uppercase font-bold tracking-wider">Order Now <i class="fa-solid fa-bag-shopping ml-1"></i></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
+  <!-- TRUST STRIP -->
+  <section class="w-full bg-sand border-b border-[#E5E0D8] py-3 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-4 text-[11px] font-semibold text-charcoal">
+      <span><i class="fa-solid fa-truck text-gold-600 mr-1.5"></i> NATIONWIDE TRAX COD DELIVERY: RS. 350</span>
+      <span><i class="fa-solid fa-award text-gold-600 mr-1.5"></i> EXPORT GRADE 1000 THREAD COUNT COMBED SATEEN</span>
+      <span><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i> DIRECT WHATSAPP HELPLINE: 03049141244</span>
     </div>
   </section>
 
-  <!-- 3. NEW IMPERIAL ARRIVALS -->
-  <section id="new-arrivals" class="w-full py-16 bg-charcoal/80 border-t border-gold-500/20">
+  <!-- SHOP BY CATEGORY (TULIPS STYLE VISUAL GRID) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center mb-10">
+      <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-600 block mb-1">CURATED HOME &amp; LIFESTYLE</span>
+      <h2 class="font-serif text-3xl font-bold text-charcoal">SHOP BY CATEGORY</h2>
+    </div>
+
+    <!-- Top 2 Large Category Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div onclick="filterCategory('bedsheets')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-64 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80" alt="Winter Comforter Sets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 left-3 bg-charcoal text-white text-[10px] font-bold px-2.5 py-1 rounded">52 DESIGNS IN STOCK</span>
+        </div>
+        <div class="p-5 text-center">
+          <h3 class="font-serif text-lg font-bold text-charcoal">Winter Comforter Sets</h3>
+          <p class="text-xs text-slate-500 mt-1">1000TC Sateen &amp; Microfiber Warm Fillings</p>
+          <span class="inline-block mt-3 text-[11px] font-bold text-gold-600 uppercase tracking-wider">EXPLORE COLLECTION →</span>
+        </div>
+      </div>
+
+      <div onclick="filterCategory('bedsheets')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-64 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format&fit=crop&q=80" alt="Quilt Cover Sets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 left-3 bg-gold-500 text-white text-[10px] font-bold px-2.5 py-1 rounded">BEST SELLER • 55 SETS</span>
+        </div>
+        <div class="p-5 text-center">
+          <h3 class="font-serif text-lg font-bold text-charcoal">Quilt Cover Sets</h3>
+          <p class="text-xs text-slate-500 mt-1">Reversible Duvet Casings &amp; Oxford Pillowcases</p>
+          <span class="inline-block mt-3 text-[11px] font-bold text-gold-600 uppercase tracking-wider">EXPLORE COLLECTION →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle 4 Category Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+      <div onclick="filterCategory('bedsheets')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-44 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&auto=format&fit=crop&q=80" alt="Bed Sheet Sets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2 right-2 bg-white/90 text-charcoal text-[9px] font-bold px-2 py-0.5 rounded">68 Prints</span>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-serif font-bold text-sm text-charcoal">Bed Sheet Sets</h4>
+          <p class="text-[11px] text-slate-500 mt-0.5">Pure Cotton King &amp; Queen</p>
+        </div>
+      </div>
+
+      <div onclick="filterCategory('premium-clothes')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-44 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=600&auto=format&fit=crop&q=80" alt="Bridal &amp; Couture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2 right-2 bg-rose-700 text-white text-[9px] font-bold px-2 py-0.5 rounded">Bridal Couture</span>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-serif font-bold text-sm text-charcoal">Premium Couture</h4>
+          <p class="text-[11px] text-slate-500 mt-0.5">Velvet, Jacquard &amp; Tilla Work</p>
+        </div>
+      </div>
+
+      <div onclick="filterCategory('baby-shoes')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-44 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80" alt="Baby Shoes &amp; Kids" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2 right-2 bg-white/90 text-charcoal text-[9px] font-bold px-2 py-0.5 rounded">Handmade</span>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-serif font-bold text-sm text-charcoal">Baby Shoes &amp; Kids</h4>
+          <p class="text-[11px] text-slate-500 mt-0.5">Soft Soles &amp; Playful Linens</p>
+        </div>
+      </div>
+
+      <div onclick="filterCategory('handmade-items')" class="cat-card rounded-xl overflow-hidden cursor-pointer group">
+        <div class="relative h-44 overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600&auto=format&fit=crop&q=80" alt="Handmade Crafts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2 right-2 bg-white/90 text-charcoal text-[9px] font-bold px-2 py-0.5 rounded">Heritage</span>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-serif font-bold text-sm text-charcoal">Handmade Crafts</h4>
+          <p class="text-[11px] text-slate-500 mt-0.5">Multani Ralli &amp; Hand-block</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 2 Horizontal Category Banners -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div onclick="filterCategory('clothes')" class="cat-card rounded-xl p-5 flex items-center justify-between gap-4 cursor-pointer group">
+        <div>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-gold-600">UNSTITCHED &amp; PRET</span>
+          <h4 class="font-serif font-bold text-base text-charcoal mt-0.5">Pure Cotton Garments</h4>
+          <p class="text-xs text-slate-500 mt-1">Breathable cambric and lawn kurtas with authentic thread craftsmanship.</p>
+          <span class="inline-block mt-3 text-[11px] font-bold text-charcoal group-hover:text-gold-600">Shop Apparel →</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=300&auto=format&fit=crop&q=80" alt="Cotton Garments" class="w-24 h-24 rounded-lg object-cover shrink-0" />
+      </div>
+
+      <div onclick="filterCategory('desi-phakki')" class="cat-card rounded-xl p-5 flex items-center justify-between gap-4 cursor-pointer group">
+        <div>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-gold-600">PURITY &amp; WELLNESS</span>
+          <h4 class="font-serif font-bold text-base text-charcoal mt-0.5">Desi Organics &amp; Herbal Phakki</h4>
+          <p class="text-xs text-slate-500 mt-1">Sun-dried digestive Phakki and raw unadulterated village harvest.</p>
+          <span class="inline-block mt-3 text-[11px] font-bold text-charcoal group-hover:text-gold-600">Discover Organics →</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&auto=format&fit=crop&q=80" alt="Desi Organics" class="w-24 h-24 rounded-lg object-cover shrink-0" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG BROWSER (FILTERED PRODUCTS GRID) -->
+  <section id="catalog-browser" class="w-full bg-sand/60 border-y border-[#E5E0D8] py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-gold-400 font-mono text-[10px] tracking-[0.25em] uppercase font-bold block mb-1">SEASON 2025 RELEASE</span>
-          <h2 class="font-serif text-3xl font-bold text-white">New Imperial Arrivals</h2>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-600 block mb-1">CATALOG BROWSER</span>
+          <h2 id="activeCategoryTitle" class="font-serif text-3xl font-bold text-charcoal">Luxury Bedding &amp; Crafts</h2>
+          <p class="text-xs text-slate-500 mt-1">Showing verified in-stock items delivered via Trax Cash on Delivery.</p>
         </div>
-        <a href="#departments" class="text-gold-400 text-xs font-mono uppercase tracking-wider hover:underline flex items-center gap-1">
-          View Full Lookbook <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-        </a>
+        <div class="flex items-center gap-3 text-xs">
+          <span id="productCountBadge" class="px-3 py-1 rounded-full bg-white border border-[#E5E0D8] font-semibold text-charcoal">Showing 8 Products</span>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Arrival 1 -->
-        <div class="glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p4')">
-          <div>
-            <div class="relative w-full h-64 rounded-xl overflow-hidden bg-midnight mb-4 border border-gold-500/20">
-              <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=800&auto=format&fit=crop&q=80" alt="Silk Kurta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-midnight/90 text-gold-400 font-mono text-[10px] border border-gold-500/30 uppercase font-bold">New Release</span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400 block mb-1">KHM-APP-042</span>
-            <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors leading-snug">Hand-Loomed Raw Silk Kurta Ensemble</h3>
-            <p class="text-xs text-slate-400 line-clamp-2 mt-1 font-light">Subtle collar tilla work tailored for solemn ceremonies and formal galas.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="font-serif font-bold text-base text-gold-400">Rs. 9,450</span>
-            <button class="px-4 py-2 rounded-full gold-btn-outline text-[10px] uppercase font-bold tracking-wider">Select Size</button>
-          </div>
-        </div>
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 whitespace-nowrap">
+        <button onclick="filterCategory('all')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-charcoal text-white">ALL COLLECTIONS</button>
+        <button onclick="filterCategory('bedsheets')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">COMFORTERS &amp; BEDSHEETS</button>
+        <button onclick="filterCategory('baby-shoes')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">BABY &amp; KIDS SHOES</button>
+        <button onclick="filterCategory('clothes')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">COTTON GARMENTS</button>
+        <button onclick="filterCategory('premium-clothes')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">PREMIUM COUTURE</button>
+        <button onclick="filterCategory('handmade-items')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">MULTANI RALLI CRAFTS</button>
+        <button onclick="filterCategory('desi-product')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">PURE DESI ORGANICS</button>
+        <button onclick="filterCategory('desi-phakki')" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal">HERBAL PHAKKI</button>
+      </div>
 
-        <!-- Arrival 2 -->
-        <div class="glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p1')">
-          <div>
-            <div class="relative w-full h-64 rounded-xl overflow-hidden bg-midnight mb-4 border border-gold-500/20">
-              <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80" alt="Velvet Duvet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-gold-500 text-midnight font-mono text-[10px] uppercase font-bold">Flagship Restock</span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400 block mb-1">KHM-BED-886</span>
-            <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors leading-snug">Burgundy Velvet &amp; Sateen Duvet Set</h3>
-            <p class="text-xs text-slate-400 line-clamp-2 mt-1 font-light">Flanged velvet borders paired with ultra-breathable 800-thread count underside.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="font-serif font-bold text-base text-gold-400">Rs. 16,900</span>
-            <button class="px-4 py-2 rounded-full gold-btn-primary text-[10px] uppercase font-bold tracking-wider">Order Chamber</button>
-          </div>
-        </div>
-
-        <!-- Arrival 3 -->
-        <div class="glass-panel glass-panel-hover rounded-2xl p-4 cursor-pointer group flex flex-col justify-between" onclick="openProductModal('p7')">
-          <div>
-            <div class="relative w-full h-64 rounded-xl overflow-hidden bg-midnight mb-4 border border-gold-500/20">
-              <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&auto=format&fit=crop&q=80" alt="Desi Ghee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-950/90 text-emerald-400 font-mono text-[10px] border border-emerald-500/30 uppercase font-bold">Limited Harvest</span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400 block mb-1">DESI-ORG-GH1</span>
-            <h3 class="font-serif font-bold text-base text-white group-hover:text-gold-300 transition-colors leading-snug">Pure Desi Buffalo Ghee &amp; Sidr Honey</h3>
-            <p class="text-xs text-slate-400 line-clamp-2 mt-1 font-light">Slow-cooked Bilona churned ghee bundled with unheated organic Sidr berry honey.</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="font-serif font-bold text-base text-gold-400">Rs. 4,500</span>
-            <button class="px-4 py-2 rounded-full gold-btn-outline text-[10px] uppercase font-bold tracking-wider">Add Bundle</button>
-          </div>
-        </div>
-
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JS -->
       </div>
     </div>
   </section>
 
-  <!-- 4. LOGISTICS PROMISE BAR -->
-  <section class="w-full py-12 bg-midnight border-y border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-8 space-y-2">
-        <span class="text-gold-400 font-mono text-[10px] uppercase tracking-widest font-bold">TRAX LOGISTICS PARTNER DISPATCH</span>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Flat Rs. 350 COD to All 150+ Cities of Pakistan</h3>
-        <p class="text-xs text-slate-300 font-light">Whether you reside in Karachi, Lahore, Islamabad, Quetta, Peshawar, Multan, or remote tehsils, our official Trax Cash On Delivery guarantee allows you to inspect your parcel at the doorstep prior to handoff.</p>
-        <div class="flex items-center gap-6 pt-2 text-xs text-slate-400">
-          <span><i class="fa-solid fa-box-check text-gold-400 mr-1"></i> Doorstep Inspection</span>
-          <span><i class="fa-solid fa-arrows-rotate text-gold-400 mr-1"></i> 7-Day Exchange</span>
-          <span><i class="fa-solid fa-shield-halved text-gold-400 mr-1"></i> Live SMS Dispatch Updates</span>
-        </div>
-      </div>
-      <div class="md:col-span-4 p-6 rounded-2xl glass-panel text-center space-y-3">
-        <span class="text-[10px] font-mono text-gold-400 uppercase tracking-widest block font-bold">EXCLUSIVE RAMADAN &amp; BRIDAL OFFER</span>
-        <div class="font-serif text-3xl font-bold text-gold-300">Save 25%</div>
-        <p class="text-[11px] text-slate-400">Use Code <span class="font-mono text-white font-bold bg-sapphire px-2 py-0.5 rounded border border-gold-500/30">EMPIRE25</span> on orders over Rs. 10,000</p>
-        <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})" class="w-full py-2.5 rounded-full gold-btn-primary text-xs uppercase tracking-wider font-bold">Claim Royal Voucher</button>
-      </div>
+  <!-- CUSTOMER REVIEWS -->
+  <section class="w-full bg-charcoal text-white py-14 px-4">
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <div class="text-gold-400 text-sm tracking-widest">★★★★★</div>
+      <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-300 block">CUSTOMER REVIEWS</span>
+      <blockquote class="font-serif italic text-lg sm:text-xl text-slate-100 leading-relaxed">
+        "Such a wonderful experience for me, I'm really so happy! Outstanding fabric quality, excellent responsive company, and timely Trax delivery right to our door."
+      </blockquote>
+      <div class="text-xs font-bold text-gold-400 pt-2">— ESHA N. (MULTAN, PAKISTAN) • VERIFIED BUYER</div>
     </div>
   </section>
 
-  <!-- 5. CRAFTSMANSHIP SPOTLIGHT -->
-  <section id="craftsmanship" class="w-full py-20 bg-charcoal border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-6 relative">
-        <div class="relative rounded-2xl overflow-hidden glass-panel border border-gold-500/30 p-2 shadow-2xl group">
-          <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=1000&auto=format&fit=crop&q=85" alt="1000TC Cotton" class="w-full h-80 sm:h-96 object-cover rounded-xl group-hover:scale-105 transition-transform duration-700" />
-          <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-midnight/95 backdrop-blur-md border border-gold-500/30 text-xs">
-            <div class="flex justify-between items-center text-gold-400 font-mono font-bold mb-1">
-              <span>LOOM PROVENANCE</span>
-              <span>Giza Delta Long-Staple</span>
-            </div>
-            <p class="text-slate-300 font-light">Triple-calendered under heated hydraulic rollers for lifelong silk-touch luminosity without artificial resin coatings.</p>
-          </div>
-        </div>
-      </div>
-      <div class="lg:col-span-6 space-y-5">
-        <span class="text-gold-400 font-mono text-[10px] tracking-[0.25em] uppercase font-bold block">MICROSCOPIC EXCELLENCE</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-          The Imperial Anatomy of <br />
-          <span class="text-gold-300 italic">1000 Threads per Inch</span>
-        </h2>
-        <p class="text-slate-300 text-xs sm:text-sm font-light leading-relaxed">
-          Mass-market bedding blends polyester and cuts thread strands with synthetic chemicals. At KHM Bedding, every single yarn is certified extra-long-staple natural cotton, yielding an unmistakable cool-to-the-touch crisp drape.
-        </p>
-        <div class="grid grid-cols-2 gap-4 pt-2">
-          <div class="p-4 rounded-xl glass-panel">
-            <i class="fa-solid fa-snowflake text-gold-400 mb-2"></i>
-            <h4 class="text-xs font-bold text-white uppercase">Thermal Equilibrium</h4>
-            <p class="text-[11px] text-slate-400 mt-1">Dissipates body heat instantly during humid summers yet stores warmth in cold weather.</p>
-          </div>
-          <div class="p-4 rounded-xl glass-panel">
-            <i class="fa-solid fa-droplet text-gold-400 mb-2"></i>
-            <h4 class="text-xs font-bold text-white uppercase">Colorfast Luster</h4>
-            <p class="text-[11px] text-slate-400 mt-1">Vat-dyed with Swiss eco-pigments guaranteeing zero fade through 200+ residential laundry cycles.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. VERIFIED PATRON TESTIMONIALS -->
-  <section id="patron-reviews" class="w-full py-16 bg-midnight border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <span class="text-gold-400 font-mono text-[10px] tracking-[0.25em] uppercase font-bold block mb-1">SOVEREIGN PATRONAGE</span>
-        <h2 class="font-serif text-3xl font-bold text-white">Words from Chamber Owners</h2>
-        <p class="text-xs text-slate-400 mt-1">Read verified experiences from our esteemed patrons across Islamabad, Karachi, Lahore, and Rawalpindi.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl glass-panel space-y-4">
-          <div class="flex text-gold-400 text-xs gap-1">★★★★★</div>
-          <p class="text-xs text-slate-300 leading-relaxed font-light italic">
-            "The 1000TC Sateen Duvet Set is simply incomparable. It completely rivals international hotel bedding I experienced in Dubai. Plus, the Trax courier allowed me to check the sheets before handing over cash in Bahria Town, Rawalpindi."
-          </p>
-          <div class="pt-4 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Begum Shahnaz Tariq</span>
-            <span class="text-[10px] font-mono text-emerald-400">Rawalpindi Verified</span>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl glass-panel space-y-4">
-          <div class="flex text-gold-400 text-xs gap-1">★★★★★</div>
-          <p class="text-xs text-slate-300 leading-relaxed font-light italic">
-            "We ordered baby shoes for my nephew alongside the Ancient Desi Phakki. The baby moccasins are super soft leather with zero rubbing, and the Phakki resolved long-standing digestion acidity within 3 days. Truly authentic!"
-          </p>
-          <div class="pt-4 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Barrister Hamza Malik</span>
-            <span class="text-[10px] font-mono text-emerald-400">DHA Phase 5, Lahore</span>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl glass-panel space-y-4">
-          <div class="flex text-gold-400 text-xs gap-1">★★★★★</div>
-          <p class="text-xs text-slate-300 leading-relaxed font-light italic">
-            "The WhatsApp concierge answered me at 11 PM regarding custom pillow sizes for my king bed. Ordered via Cash on Delivery and received it in Karachi within 48 hours flat. Packaging feels like receiving an imperial gift box."
-          </p>
-          <div class="pt-4 border-t border-gold-500/20 flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Dr. Ayesha Farooq</span>
-            <span class="text-[10px] font-mono text-emerald-400">Clifton, Karachi</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. FOOTER -->
-  <footer class="w-full bg-[#030a14] border-t border-gold-500/25 pt-16 pb-12 text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
-      
-      <div class="space-y-4">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded bg-sapphire border border-gold-500/40 flex items-center justify-center text-gold-400">
-            <span class="material-symbols-outlined text-lg">bedroom_parent</span>
-          </div>
-          <span class="font-cinzel text-base font-bold text-white">KHM BEDDING</span>
-        </div>
-        <p class="text-[11px] leading-relaxed font-light">
-          Sovereign sanctuary bedding, imperial silks, artisanal Pakistani craft, and ancestral wellness curated for the modern palace.
-        </p>
-        <div class="text-[11px] text-gold-400 font-mono">
-          <i class="fa-solid fa-shield-halved mr-1"></i> Trax COD Guarantee Nationwide
+  <!-- FOOTER -->
+  <footer class="w-full bg-cream border-t border-[#E5E0D8] pt-14 pb-10 text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="font-serif text-lg font-bold text-charcoal">KHM <span class="font-light">BEDDING</span></div>
+        <p class="leading-relaxed">Crafting timeless heirloom linens, artisanal bridal couture, and wholesome organic living. Delivered nationwide from our master ateliers to your home.</p>
+        <div class="space-y-1 text-[11px] font-semibold text-charcoal">
+          <div><i class="fa-solid fa-phone mr-1.5 text-gold-600"></i> +92 304 9141244</div>
+          <div><i class="fa-solid fa-envelope mr-1.5 text-gold-600"></i> easicarts@gmail.com</div>
         </div>
       </div>
 
       <div>
-        <h4 class="text-white uppercase font-mono tracking-widest text-[11px] font-bold mb-4">Sovereign Departments</h4>
-        <ul class="space-y-2 text-[11px]">
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Bedsheets &amp; Duvets</a></li>
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Baby Shoes Collection</a></li>
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Handmade Heritage Items</a></li>
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Imperial Premium Clothes</a></li>
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Desi Organic Products</a></li>
-          <li><a href="#departments" class="hover:text-gold-400 transition-colors">Ancient Desi Phakki Formula</a></li>
+        <h4 class="font-bold text-charcoal uppercase tracking-wider mb-3">CURATED COLLECTIONS</h4>
+        <ul class="space-y-2">
+          <li><button onclick="filterCategory('bedsheets')" class="hover:text-charcoal">Luxury Bedsheets</button></li>
+          <li><button onclick="filterCategory('premium-clothes')" class="hover:text-charcoal">Bridal &amp; Couture</button></li>
+          <li><button onclick="filterCategory('clothes')" class="hover:text-charcoal">Cotton Garments</button></li>
+          <li><button onclick="filterCategory('baby-shoes')" class="hover:text-charcoal">Handmade Baby Shoes</button></li>
+          <li><button onclick="filterCategory('handmade-items')" class="hover:text-charcoal">Folk Craft &amp; Rallis</button></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="text-white uppercase font-mono tracking-widest text-[11px] font-bold mb-4">Concierge Services</h4>
-        <ul class="space-y-2 text-[11px]">
-          <li>Bespoke Threadcount Orders</li>
-          <li>Bridal Trousseau Curation</li>
-          <li>Trax Dispatch Tracking</li>
-          <li>Exchange &amp; Integrity Policy</li>
-          <li>Silk &amp; Loom Provenance</li>
+        <h4 class="font-bold text-charcoal uppercase tracking-wider mb-3">WELLNESS &amp; LIVING</h4>
+        <ul class="space-y-2">
+          <li><button onclick="filterCategory('desi-product')" class="hover:text-charcoal">Pure Desi Organics</button></li>
+          <li><button onclick="filterCategory('desi-phakki')" class="hover:text-charcoal">Traditional Herbal Phakki</button></li>
+          <li><button onclick="filterCategory('all')" class="hover:text-charcoal">New Arrivals</button></li>
         </ul>
       </div>
 
-      <div class="space-y-4">
-        <h4 class="text-white uppercase font-mono tracking-widest text-[11px] font-bold mb-4">WhatsApp Hotline</h4>
-        <p class="text-[11px]">Direct concierge line for custom requisitions and priority logistics:</p>
-        <a href="https://wa.me/923049141244" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold hover:bg-emerald-800 hover:text-white transition-colors">
-          <i class="fa-brands fa-whatsapp text-base"></i>
-          <span>03049141244</span>
-        </a>
-        <div class="text-[10px] text-slate-500">Official Dispatch: easicarts@gmail.com</div>
+      <div>
+        <h4 class="font-bold text-charcoal uppercase tracking-wider mb-3">CUSTOMER CARE</h4>
+        <ul class="space-y-2">
+          <li>Trax Tracking &amp; Delivery (Rs. 350)</li>
+          <li>Cash on Delivery Policy</li>
+          <li>7-Day Returns &amp; Exchanges</li>
+          <li><a href="https://wa.me/923049141244" target="_blank" class="text-emerald-700 font-bold hover:underline">WhatsApp Concierge</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-gold-500/10 flex flex-col sm:flex-row items-center justify-between text-[10px] text-slate-500 gap-4">
-      <div>© 2025 KHM Bedding Imperial Showroom. Flat Rs. 350 COD Across Pakistan. All Rights Reserved.</div>
-      <div class="flex gap-4">
-        <a href="#" class="hover:text-gold-400">Privacy Charter</a>
-        <a href="#" class="hover:text-gold-400">Royal Terms</a>
-        <a href="#" class="hover:text-gold-400">Artisan Registry</a>
-      </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-[#E5E0D8] flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+      <div>© 2025 KHM Bedding. All Rights Reserved.</div>
+      <div>TRAX LOGISTICS PARTNER • 100% COTTON CERTIFIED • VERIFIED COD</div>
     </div>
   </footer>
 
-  <!-- DEDICATED FULL-SCREEN PRODUCT INSPECTION MODAL -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-panel w-full max-w-4xl rounded-2xl border border-gold-500/40 p-6 md:p-8 max-h-[90vh] overflow-y-auto relative text-slate-200">
-      <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sapphire border border-gold-500/40 flex items-center justify-center text-slate-300 hover:text-white font-bold">✕</button>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <!-- Object Frame -->
-        <div class="relative w-full h-80 rounded-xl overflow-hidden bg-charcoal border border-gold-500/20 flex items-center justify-center">
-          <img id="modalImg" src="" alt="Product" class="max-h-72 object-contain drop-shadow-2xl" />
-          <span class="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-midnight/90 text-gold-400 font-mono text-[10px] border border-gold-500/30">
-            <i class="fa-solid fa-cube mr-1"></i> Studio Inspected
-          </span>
-        </div>
-
-        <!-- Specifications & Actions -->
+  <!-- PRODUCT INSPECTION MODAL -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl rounded-2xl p-6 md:p-8 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-charcoal font-bold hover:bg-charcoal hover:text-white transition-colors">✕</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <img id="modalImg" src="" alt="Product" class="w-full h-72 object-cover rounded-xl bg-sand" />
         <div class="space-y-4">
-          <div class="flex justify-between items-center">
-            <span id="modalCategory" class="text-[10px] font-mono uppercase text-gold-400 tracking-wider">Department</span>
-            <span class="text-xs text-emerald-400 font-bold">• In Stock (Lahore Hub)</span>
-          </div>
-
-          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-white">Title</h3>
-          <div class="text-xl font-serif text-gold-400 font-bold" id="modalPrice">Rs. 0</div>
-
-          <p id="modalDesc" class="text-xs text-slate-300 leading-relaxed font-light">Description...</p>
-
-          <div class="space-y-2 pt-2 border-t border-gold-500/20">
-            <span class="text-xs font-semibold text-white block">Chamber Dimension:</span>
-            <div class="grid grid-cols-3 gap-2 text-xs">
-              <button onclick="setModalSize(this, 'King 6x6.5 ft')" class="size-btn py-2 rounded-lg bg-gold-500 text-midnight font-bold">King</button>
-              <button onclick="setModalSize(this, 'Queen 5x6.5 ft')" class="size-btn py-2 rounded-lg bg-sapphire border border-gold-500/30 text-slate-300">Queen</button>
-              <button onclick="setModalSize(this, 'Super King 7x7 ft')" class="size-btn py-2 rounded-lg bg-sapphire border border-gold-500/30 text-slate-300">Super King</button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 pt-4">
-            <button onclick="addModalItemToCart()" class="flex-1 py-3.5 rounded-full gold-btn-primary text-xs uppercase tracking-wider font-bold shadow-lg flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-base font-bold">add_shopping_cart</span>
-              <span>Add to Imperial Bag</span>
-            </button>
-          </div>
+          <span id="modalCategory" class="text-[10px] font-bold uppercase tracking-widest text-gold-600">CATEGORY</span>
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-charcoal">Product Title</h3>
+          <div id="modalPrice" class="text-xl font-bold text-charcoal">Rs. 0</div>
+          <p id="modalDesc" class="text-xs text-slate-600 leading-relaxed">Description</p>
+          <button onclick="addModalToCart()" class="w-full py-3.5 rounded-lg bg-charcoal hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+            <i class="fa-solid fa-bag-shopping mr-1.5"></i> Add to Bag
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE-IN IMPERIAL CART DRAWER (WITH FLAT RS. 350 COD) -->
-  <div id="cartBackdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onclick="toggleCartDrawer(false)"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-midnight border-l border-gold-500/30 z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col font-sans">
-    
-    <div class="p-5 border-b border-gold-500/20 flex items-center justify-between bg-charcoal">
+  <!-- SLIDE-IN CART DRAWER (FLAT RS. 350 COD) -->
+  <div id="cartBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-[#E5E0D8] flex items-center justify-between bg-cream">
       <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-gold-400 text-xl">hotel_class</span>
-        <h3 class="font-cinzel text-sm font-bold text-white uppercase tracking-wider">Imperial Bag</h3>
+        <span class="material-symbols-outlined text-charcoal">shopping_bag</span>
+        <h3 class="font-serif font-bold text-base text-charcoal">Your Bag</h3>
       </div>
-      <button onclick="toggleCartDrawer(false)" class="w-7 h-7 rounded-full bg-sapphire text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+      <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-white border border-[#E5E0D8] text-charcoal font-bold">✕</button>
     </div>
 
-    <!-- Items List -->
+    <div class="bg-amber-50 border-b border-amber-200 px-5 py-2 text-[11px] font-semibold text-amber-900">
+      <i class="fa-solid fa-truck mr-1"></i> Trax Flat Nationwide: Rs. 350 Cash On Delivery
+    </div>
+
     <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3 text-xs"></div>
 
-    <!-- Checkout Footer -->
-    <div class="p-5 border-t border-gold-500/20 bg-charcoal space-y-3 text-xs shrink-0">
-      <div class="flex justify-between text-slate-300">
-        <span>Items Subtotal:</span>
-        <span id="cartSubtotal" class="font-bold text-white">Rs. 0</span>
-      </div>
-      <div class="flex justify-between text-slate-300">
-        <span>Flat Trax Delivery (All Pakistan):</span>
-        <span class="font-bold text-emerald-400">Rs. 350</span>
-      </div>
-      <div class="flex justify-between text-base font-bold text-gold-400 pt-2 border-t border-gold-500/20 font-serif">
-        <span>Total Payable (COD):</span>
-        <span id="cartGrandTotal">Rs. 350</span>
+    <div class="p-5 border-t border-[#E5E0D8] bg-cream space-y-3 text-xs">
+      <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal" class="font-bold">Rs. 0</span></div>
+      <div class="flex justify-between"><span>Trax Nationwide COD</span><span class="font-bold text-emerald-700">Rs. 350</span></div>
+      <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-[#E5E0D8]">
+        <span>Estimated Total</span><span id="cartGrandTotal">Rs. 350</span>
       </div>
 
-      <!-- Customer Dispatch Details Form -->
       <div class="space-y-2 pt-2">
-        <input type="text" id="custName" placeholder="Full Name *" class="w-full px-3 py-2 rounded-lg bg-sapphire border border-gold-500/30 text-white placeholder-slate-400 text-xs outline-none" />
-        <input type="tel" id="custPhone" placeholder="WhatsApp / Phone (03049141244) *" class="w-full px-3 py-2 rounded-lg bg-sapphire border border-gold-500/30 text-white placeholder-slate-400 text-xs outline-none" />
-        <textarea id="custAddress" rows="2" placeholder="Delivery Address &amp; Nearest Landmark *" class="w-full px-3 py-2 rounded-lg bg-sapphire border border-gold-500/30 text-white placeholder-slate-400 text-xs outline-none resize-none"></textarea>
+        <input type="text" id="custName" placeholder="Full Name *" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E5E0D8] text-xs outline-none" />
+        <input type="tel" id="custPhone" placeholder="WhatsApp / Phone (03049141244) *" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E5E0D8] text-xs outline-none" />
+        <textarea id="custAddress" rows="2" placeholder="Delivery Address &amp; City *" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E5E0D8] text-xs outline-none resize-none"></textarea>
       </div>
 
-      <button id="btnSubmitOrder" onclick="processOrderCheckout()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 transition-colors">
-        <i class="fa-solid fa-paper-plane"></i> Place Order (Email + WhatsApp)
+      <button id="btnSubmitOrder" onclick="processOrderCheckout()" class="w-full py-3.5 bg-charcoal hover:bg-slate-800 text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-colors">
+        <i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> Instant WhatsApp Checkout (Trax COD)
       </button>
     </div>
   </aside>
 
-  <!-- MASTER LOGIC SCRIPT: SUPABASE + CATALOG + CART -->
+  <!-- MASTER SCRIPT -->
   <script>
-    // 1. SUPABASE CLIENT
     const SUPABASE_URL = "https://yyapzlhdnyduonrekiwe.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let catalog = [
-      { id: "p1", title: "Emerald Sovereign 1000TC Duvet Set", category: "bedsheets", price: 8900, tag: "1000TC BEDDING", image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80", desc: "Authentic long-staple Egyptian Giza cotton with fluted border and lustrous 1000TC finish." },
-      { id: "p2", title: "Handmade Sheep Soft Baby Shoes", category: "baby-shoes", price: 2450, tag: "BABY SHOES", image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80", desc: "Featherweight orthopedic soles, non-slip bottoms, and soft organic lambskin cushion." },
-      { id: "p3", title: "Bio-Washed Combed Cotton Tee", category: "clothes", price: 3200, tag: "CASUAL WEAR", image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800&auto=format&fit=crop&q=80", desc: "240 GSM heavy jersey tee engineered with anti-pilling compact weave." },
-      { id: "p4", title: "Hand-Loomed Raw Silk Kurta Ensemble", category: "premium-clothes", price: 8500, tag: "PREMIUM COUTURE", image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=800&auto=format&fit=crop&q=80", desc: "Pure hand-spun raw silk kurta featuring minimalist antique gold thread work." },
-      { id: "p5", title: "Multani Sheesha Embroidered Throw", category: "handmade-items", price: 4200, tag: "HANDMADE CRAFT", image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=800&auto=format&fit=crop&q=80", desc: "Artisanal Multan glasswork embroidery over midnight blue hand-spun linen." },
-      { id: "p6", title: "Shahi Desi Digestive Phakki (250g)", category: "desi-phakki", price: 1650, tag: "HERBAL PHAKKI", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&auto=format&fit=crop&q=80", desc: "14 Himalayan herbs & rock salts ground using traditional stone chakki." },
-      { id: "p7", title: "Pure Desi Buffalo Ghee & Sidr Honey", category: "desi-product", price: 3500, tag: "DESI ORGANIC", image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&auto=format&fit=crop&q=80", desc: "Clay-pot cooked Bilona ghee, pure Sidr honey, and cold-pressed mustard oil." }
+      { id: "p1", title: "Fleur Satin Comforter Set", category: "bedsheets", price: 8450, tag: "BEST SELLER", image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&auto=format&fit=crop&q=80", desc: "1000 TC Combed Cotton Satin King Size Set." },
+      { id: "p2", title: "Midnight Blossom Quilt Cover", category: "bedsheets", price: 5950, tag: "WINTER EDITION", image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&auto=format&fit=crop&q=80", desc: "Deep Navy Sateen Duvet Set (6 Pcs)." },
+      { id: "p3", title: "Zardozi Royal Velvet Couture", category: "premium-clothes", price: 18500, tag: "BRIDAL COUTURE", image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=600&auto=format&fit=crop&q=80", desc: "Crimson Velvet with Hand Tilla Work." },
+      { id: "p4", title: "Handmade Suede Baby Shoes", category: "baby-shoes", price: 1450, tag: "HANDMADE", image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&auto=format&fit=crop&q=80", desc: "Ultra-soft Leather First Walkers (0-12 Months)." },
+      { id: "p5", title: "Hand-Block Cambric Kurta", category: "clothes", price: 3200, tag: "PURE COTTON", image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&auto=format&fit=crop&q=80", desc: "100% Breathable Multani Craft." },
+      { id: "p6", title: "Authentic Multani Ralli Quilt", category: "handmade-items", price: 6800, tag: "HEIRLOOM CRAFT", image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600&auto=format&fit=crop&q=80", desc: "Traditional Patchwork Masterpiece." },
+      { id: "p7", title: "Pure Mustard Wood-Pressed Oil", category: "desi-product", price: 950, tag: "100% PURE", image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&auto=format&fit=crop&q=80", desc: "Cold-Pressed Raw Organic Harvest (1 Litre)." },
+      { id: "p8", title: "Traditional Digestive Phakki", category: "desi-phakki", price: 750, tag: "TIME-TESTED", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80", desc: "Authentic Desi Sun-Cured Herbal Blend (250g)." }
     ];
+
+    let currentCategory = 'all';
+    let searchQuery = '';
 
     async function syncSupabaseProducts() {
       try {
@@ -742,10 +465,10 @@
 
             return {
               id: item.id || `sp_${i}`,
-              title: item.title || item.name || 'Imperial Article',
+              title: item.title || item.name || 'KHM Article',
               category: cat,
               price: Number(item.price) || 2499,
-              tag: item.tag || 'Certified Luxury',
+              tag: item.tag || 'IN STOCK',
               image: item.image || item.image_url || catalog[i % catalog.length].image,
               desc: item.description || catalog[i % catalog.length].desc
             };
@@ -753,38 +476,77 @@
           catalog = [...dbItems, ...catalog];
         }
       } catch (err) {}
+      renderProducts();
     }
 
-    // 2. DEPARTMENT FILTER
-    function filterDept(cat) {
-      document.querySelectorAll('.dept-pill').forEach(b => {
-        b.className = "dept-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white";
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.className = "cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5E0D8] text-charcoal hover:border-charcoal";
       });
-      if (event && event.target && event.target.classList.contains('dept-pill')) {
-        event.target.className = "dept-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-gold-500 text-midnight shadow-md";
+      if (event && event.target && event.target.classList.contains('cat-pill')) {
+        event.target.className = "cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-charcoal text-white";
+      }
+      renderProducts();
+      document.getElementById('catalog-browser').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSearch(q) {
+      searchQuery = q.toLowerCase();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const filtered = catalog.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchSearch = p.title.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('productCountBadge').innerText = `Showing ${filtered.length} Products`;
+      const grid = document.getElementById('productsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500">No products found in this category.</div>`;
+        return;
       }
 
-      document.querySelectorAll('.dept-card').forEach(card => {
-        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card rounded-xl p-3 flex flex-col justify-between">
+          <div>
+            <div onclick="openProductModal('${p.id}')" class="relative h-56 rounded-lg overflow-hidden bg-sand mb-3 cursor-pointer">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2 left-2 bg-charcoal text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">${p.tag}</span>
+            </div>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-gold-600">${p.category.replace('-', ' ')}</span>
+            <h3 onclick="openProductModal('${p.id}')" class="font-serif font-bold text-sm text-charcoal mt-0.5 cursor-pointer hover:text-gold-600 truncate">${p.title}</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${p.desc}</p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-[#F0ECE4]">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-bold text-sm text-charcoal">Rs. ${p.price.toLocaleString()}</span>
+              <span class="text-[10px] text-slate-400">+ Rs. 350 COD</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="addToCart('${p.id}')" class="py-2 rounded bg-charcoal hover:bg-slate-800 text-white text-[10px] font-bold uppercase tracking-wider transition-colors">
+                <i class="fa-solid fa-bag-shopping mr-1"></i> ADD BAG
+              </button>
+              <button onclick="openProductModal('${p.id}')" class="py-2 rounded bg-cream border border-[#E5E0D8] hover:border-charcoal text-charcoal text-[10px] font-bold uppercase tracking-wider transition-colors">
+                <i class="fa-solid fa-eye mr-1"></i> INSPECT
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
-    // 3. PRODUCT MODAL DETAILS
-    let activeModalItem = null;
-    let chosenSize = "King 6x6.5 ft";
-
+    let activeModalProduct = null;
     function openProductModal(id) {
-      const p = catalog.find(i => i.id === id) || catalog[0];
-      activeModalItem = p;
-      document.getElementById('modalImg').src = p.image;
-      document.getElementById('modalTitle').innerText = p.title;
-      document.getElementById('modalCategory').innerText = p.category.toUpperCase();
-      document.getElementById('modalPrice').innerText = `Rs. ${p.price.toLocaleString()}`;
-      document.getElementById('modalDesc').innerText = p.desc;
+      activeModalProduct = catalog.find(p => p.id === id) || catalog[0];
+      document.getElementById('modalImg').src = activeModalProduct.image;
+      document.getElementById('modalCategory').innerText = activeModalProduct.category.toUpperCase();
+      document.getElementById('modalTitle').innerText = activeModalProduct.title;
+      document.getElementById('modalPrice').innerText = `Rs. ${activeModalProduct.price.toLocaleString()}`;
+      document.getElementById('modalDesc').innerText = activeModalProduct.desc;
       document.getElementById('productModal').classList.remove('hidden');
     }
 
@@ -792,65 +554,46 @@
       document.getElementById('productModal').classList.add('hidden');
     }
 
-    function setModalSize(btn, s) {
-      chosenSize = s;
-      document.querySelectorAll('.size-btn').forEach(b => {
-        b.className = "size-btn py-2 rounded-lg bg-sapphire border border-gold-500/30 text-slate-300";
-      });
-      btn.className = "size-btn py-2 rounded-lg bg-gold-500 text-midnight font-bold";
+    function addModalToCart() {
+      if (activeModalProduct) {
+        addToCart(activeModalProduct.id);
+        closeProductModal();
+      }
     }
 
-    function addModalItemToCart() {
-      if (!activeModalItem) return;
-      cart.push({
-        id: `cart_${Date.now()}`,
-        title: activeModalItem.title,
-        price: activeModalItem.price,
-        size: chosenSize,
-        qty: 1,
-        image: activeModalItem.image
-      });
-      closeProductModal();
+    const COD_FEE = 350;
+    const DISPATCH_WHATSAPP = "923049141244";
+    const DISPATCH_EMAIL = "easicarts@gmail.com";
+    let cart = [];
+
+    function addToCart(id) {
+      const p = catalog.find(i => i.id === id);
+      if (!p) return;
+      cart.push({ ...p, qty: 1 });
       refreshCartUI();
       toggleCartDrawer(true);
     }
 
-    // 4. CART & FLAT RS. 350 COD CHECKOUT
-    const COD_FEE = 350;
-    const DISPATCH_WHATSAPP = "923049141244";
-    const DISPATCH_EMAIL = "easicarts@gmail.com";
-
-    let cart = [
-      { id: "c1", title: "Burgundy Velvet & Sateen Duvet Set", price: 16900, size: "King 6x6.5 ft", qty: 1, image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500&auto=format&fit=crop&q=80" },
-      { id: "c2", title: "Hand-Loomed Raw Silk Kurta", price: 9450, size: "Medium", qty: 1, image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500&auto=format&fit=crop&q=80" }
-    ];
-
     function refreshCartUI() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('navCartCount').innerText = count;
-
+      document.getElementById('navCartCount').innerText = cart.length;
       const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
       const grandTotal = subtotal + (cart.length > 0 ? COD_FEE : 0);
 
       const list = document.getElementById('cartItemsList');
       if (cart.length === 0) {
-        list.innerHTML = `<div class="py-12 text-center text-slate-500">Your shopping bag is empty</div>`;
+        list.innerHTML = `<div class="py-12 text-center text-slate-400">Your bag is empty</div>`;
       } else {
         list.innerHTML = cart.map((item, idx) => `
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-sapphire border border-gold-500/20">
-            <img src="${item.image}" alt="${item.title}" class="w-12 h-12 rounded-lg object-cover bg-midnight border border-gold-500/30" />
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-cream border border-[#E5E0D8]">
+            <img src="${item.image}" class="w-12 h-12 rounded object-cover" />
             <div class="flex-1 min-w-0">
-              <div class="font-serif font-bold text-white truncate text-xs">${item.title}</div>
-              <div class="text-[10px] text-slate-400">Variant: ${item.size}</div>
-              <div class="text-gold-400 font-bold text-xs">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+              <div class="font-bold text-charcoal truncate">${item.title}</div>
+              <div class="text-gold-600 font-bold">Rs. ${item.price.toLocaleString()}</div>
             </div>
-            <button onclick="cart.splice(${idx}, 1); refreshCartUI();" class="text-slate-500 hover:text-rose-400 p-1">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
+            <button onclick="cart.splice(${idx}, 1); refreshCartUI();" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>
           </div>
         `).join('');
       }
-
       document.getElementById('cartSubtotal').innerText = `Rs. ${subtotal.toLocaleString()}`;
       document.getElementById('cartGrandTotal').innerText = `Rs. ${grandTotal.toLocaleString()}`;
     }
@@ -872,28 +615,20 @@
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const addr = document.getElementById('custAddress').value.trim();
-
-      if (!name || !phone || !addr) {
-        return alert("Please enter your Name, Phone Number, and Delivery Address.");
-      }
-
-      const btn = document.getElementById('btnSubmitOrder');
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Transmitting Order...`;
+      if (!name || !phone || !addr) return alert("Please fill in Name, Phone, and Address.");
 
       const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
       const grandTotal = subtotal + COD_FEE;
       const orderId = "KHM-" + Math.floor(100000 + Math.random() * 900000);
-      const itemsDossier = cart.map(i => `• ${i.title} (${i.size}) x${i.qty} = Rs. ${(i.price * i.qty).toLocaleString()}`).join("\n");
+      const itemsText = cart.map(i => `• ${i.title} = Rs. ${i.price.toLocaleString()}`).join("\n");
 
-      // Save Order into Supabase
       try {
         await supabaseClient.from('orders').insert([{
           id: orderId,
           customer_name: name,
           customer_phone: phone,
           customer_address: addr,
-          ordered_items: itemsDossier,
+          ordered_items: itemsText,
           subtotal: subtotal,
           shipping_fee: COD_FEE,
           grand_total: grandTotal,
@@ -901,21 +636,14 @@
         }]);
       } catch (err) {}
 
-      // Open WhatsApp Dispatch
-      const waMsg = `👑 *NEW COD ORDER — KHM BEDDING STREAMLINED*\n━━━━━━━━━━━━━━━━━━━━\n*Order ID:* ${orderId}\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr}\n\n📦 *ITEMS ORDERED:*\n${itemsDossier}\n\n💰 *PAYMENT:* Rs. ${grandTotal.toLocaleString()} (Rs. 350 Flat Trax COD Included)\n━━━━━━━━━━━━━━━━━━━━\nLogistics Dossier: ${DISPATCH_EMAIL}`;
-
+      const waMsg = `🛍️ *NEW ORDER — KHM BEDDING*\n*Order ID:* ${orderId}\n*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr}\n\n*ITEMS:*\n${itemsText}\n\n*Total (with Rs. 350 COD):* Rs. ${grandTotal.toLocaleString()}\nEmail: ${DISPATCH_EMAIL}`;
       cart = [];
       refreshCartUI();
       toggleCartDrawer(false);
-
-      alert(`Shukriya ${name}! Aapka Order (#${orderId}) receive ho gaya hai.`);
+      alert(`Shukriya ${name}! Aapka Order (#${orderId}) confirm ho gaya hai.`);
       window.open(`https://wa.me/${DISPATCH_WHATSAPP}?text=${encodeURIComponent(waMsg)}`, '_blank');
-
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1"></i> Place Order (Email + WhatsApp)`;
     }
 
-    // INITIALIZATION
     window.addEventListener('DOMContentLoaded', () => {
       syncSupabaseProducts();
       refreshCartUI();
