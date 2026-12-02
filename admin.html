@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHM Bedding — Protected Merchant Portal</title>
-  <meta name="description" content="Encrypted Merchant Administration Gate & Inventory Vault for KHM Bedding." />
+  <title>KHM Bedding — Merchant Administration Gate</title>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,12 +23,7 @@
             sand: '#F4F0E8',
             charcoal: '#0F172A',
             deepnavy: '#071426',
-            gold: {
-              300: '#E5C07B',
-              400: '#D4AF37',
-              500: '#B8860B',
-              600: '#9A6F04',
-            }
+            gold: { 300: '#E5C07B', 400: '#D4AF37', 500: '#B8860B', 600: '#9A6F04' }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -41,230 +35,128 @@
     };
   </script>
 
-  <!-- Supabase SDK -->
+  <!-- Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      background-color: #FAF8F5;
-      color: #0F172A;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-  </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col justify-between">
+<body class="antialiased min-h-screen flex flex-col justify-between bg-[#FAF8F5] text-charcoal">
 
-  <!-- ========================================== -->
-  <!-- 1. LOCKED SECURITY AUTHENTICATION GATE     -->
-  <!-- ========================================== -->
+  <!-- 1. LOCKED SECURITY GATE (CLIENT LOGIN) -->
   <section id="authGateSection" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#FAF8F5] via-[#F3EFEA] to-[#EBE4D8]">
     <div class="w-full max-w-md bg-white rounded-3xl border border-[#E5E0D8] shadow-2xl p-6 sm:p-8 relative overflow-hidden">
       
-      <!-- Top Decorative Accent -->
       <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-300 via-gold-500 to-amber-700"></div>
 
-      <!-- Header & Brand -->
       <div class="text-center pt-2 pb-6">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand border border-[#E5E0D8] text-[10px] font-bold uppercase tracking-widest text-gold-600 mb-3">
           <span class="material-symbols-outlined text-xs text-gold-500">lock</span>
-          <span>256-Bit Encrypted Portal</span>
+          <span>Verified Merchant Gate</span>
         </div>
         <h1 class="font-serif text-3xl font-bold tracking-tight text-charcoal">KHM Bedding</h1>
-        <p class="text-[11px] uppercase tracking-widest text-slate-500 mt-1 font-semibold">Couture Merchant Administration &amp; Inventory Vault</p>
+        <p class="text-[11px] uppercase tracking-widest text-slate-500 mt-1 font-semibold">Couture Merchant Portal</p>
       </div>
 
-      <!-- Navigation Tabs: Login vs Request Pass -->
-      <div class="flex rounded-xl bg-sand p-1 text-xs font-bold mb-6">
-        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-charcoal flex items-center justify-center gap-1.5 transition-all">
-          <i class="fa-solid fa-key text-[11px] text-gold-600"></i>
-          <span>Merchant Access</span>
-        </button>
-        <button id="tabRequestBtn" onclick="switchAuthTab('request')" class="flex-1 py-2 rounded-lg text-slate-500 hover:text-charcoal flex items-center justify-center gap-1.5 transition-all">
-          <i class="fa-brands fa-whatsapp text-emerald-600 text-xs"></i>
-          <span>Request Pass</span>
-        </button>
-      </div>
-
-      <!-- LOGIN FORM -->
-      <div id="loginFormContainer" class="space-y-4">
+      <div class="space-y-4 text-xs">
         <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Merchant ID / Username</label>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Merchant Username</label>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">person</span>
-            <input type="text" id="authUsername" placeholder="e.g. seller1 or zainab" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none text-xs font-medium" />
+            <input type="text" id="authUsername" placeholder="Aapka diya hua username" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none font-medium text-xs" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Access Token / Password</label>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">password</span>
-            <input type="password" id="authPassword" placeholder="••••••••••••" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none text-xs font-medium" />
+            <input type="password" id="authPassword" placeholder="••••••••••••" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none font-medium text-xs" />
           </div>
         </div>
 
         <div id="authErrorMessage" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium flex items-center gap-2">
           <i class="fa-solid fa-circle-exclamation shrink-0"></i>
-          <span>Galat credentials! Admin se rabta karein.</span>
+          <span id="authErrorText">Invalid username or password!</span>
         </div>
 
-        <button onclick="handleMerchantLogin()" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
+        <button onclick="handleClientLogin()" id="btnLogin" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
           <span>Authorize Portal Entry</span>
           <i class="fa-solid fa-arrow-right text-[11px] text-gold-400"></i>
         </button>
 
-        <!-- Credentials Sandbox for Testing -->
-        <div class="p-3 rounded-xl bg-sand/60 border border-[#E5E0D8] text-[10px] text-slate-600 space-y-1.5 mt-2">
-          <div class="font-bold text-gold-600 uppercase tracking-widest flex items-center justify-between">
-            <span>Verified Sandbox Testers:</span>
-            <span class="text-[9px] text-slate-400 font-normal">Click to populate</span>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2 mt-4">
+          <div class="flex items-center justify-between font-bold text-[11px] text-emerald-800">
+            <span>Don't have access?</span>
+            <span>Rs. 1,000 / mo</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-1 font-mono">
-            <button onclick="fillDemoCredentials('seller1', 'khm2025')" class="p-1.5 rounded bg-white border border-[#E5E0D8] hover:border-gold-500 text-left">
-              <span class="font-bold block text-charcoal">Bridal Suite Dept</span>
-              <span class="text-slate-500 text-[9px]">seller1 / khm2025</span>
-            </button>
-            <button onclick="fillDemoCredentials('zainab', 'looms123')" class="p-1.5 rounded bg-white border border-[#E5E0D8] hover:border-gold-500 text-left">
-              <span class="font-bold block text-charcoal">Silk Jacquard Studio</span>
-              <span class="text-slate-500 text-[9px]">zainab / looms123</span>
-            </button>
-          </div>
+          <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20subscribe%20to%20KHM%20Bedding%20Merchant%20Portal%20(Rs.%201000/month).%20Please%20issue%20my%20login%20details." target="_blank" class="block text-center py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition-colors">
+            <i class="fa-brands fa-whatsapp mr-1"></i> Apply on WhatsApp (03049141244)
+          </a>
         </div>
-      </div>
-
-      <!-- REQUEST ACCESS VIA WHATSAPP (RS. 1000/MONTH) -->
-      <div id="requestAccessContainer" class="hidden space-y-4">
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
-          <div class="flex items-center gap-2 text-xs font-bold text-emerald-800">
-            <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
-            <span>30-Day Merchant License: Rs. 1,000</span>
-          </div>
-          <p class="text-[11px] leading-relaxed text-emerald-900">
-            Aapko direct admin access milta hai jahan aap apne products upload kar sakte hain aur har product ke sath apni independent delivery fee set kar sakte hain.
-          </p>
-        </div>
-
-        <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20subscribe%20to%20KHM%20Bedding%20Merchant%20Portal%20for%20product%20upload%20(Rs.%201,000/month).%20Please%20send%20me%20my%20username%20and%20password." target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-lg flex items-center justify-center gap-2">
-          <i class="fa-brands fa-whatsapp text-base"></i>
-          <span>Apply on WhatsApp (03049141244)</span>
-        </a>
-
-        <div class="text-center">
-          <button onclick="switchAuthTab('login')" class="text-xs text-slate-500 hover:text-charcoal underline">
-            Pehle se credentials mojood hain? Login karein
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom Security Notice -->
-      <div class="mt-6 pt-4 border-t border-[#F0ECE4] text-[10px] text-slate-400 text-center flex items-center justify-center gap-2">
-        <i class="fa-solid fa-shield-halved text-gold-500"></i>
-        <span>Restricted Portal: Unauthorized attempts are logged.</span>
       </div>
 
     </div>
   </section>
 
-  <!-- ========================================== -->
-  <!-- 2. PROTECTED PERSONALIZED MERCHANT DASHBOARD-->
-  <!-- ========================================== -->
+  <!-- 2. PROTECTED CLIENT DASHBOARD (AUTHENTICATED) -->
   <div id="protectedDashboard" class="hidden flex-1 flex flex-col">
-    
-    <!-- TOP AUTHENTICATED HEADER -->
     <header class="w-full bg-white border-b border-[#E5E0D8] sticky top-0 z-40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-deepnavy text-gold-400 flex items-center justify-center font-serif font-bold text-lg">
-            K
-          </div>
+          <div class="w-9 h-9 rounded-lg bg-deepnavy text-gold-400 flex items-center justify-center font-serif font-bold text-lg">K</div>
           <div>
             <span class="font-serif font-bold text-base text-charcoal">KHM BEDDING</span>
-            <span class="text-[9px] uppercase tracking-widest text-gold-600 block font-bold">MERCHANT CONSOLE • <span id="currentMerchantDisplayHeader">Zainab Artisanal Looms</span></span>
+            <span class="text-[9px] uppercase tracking-widest text-gold-600 block font-bold">MERCHANT: <span id="currentMerchantTitle">Atelier</span></span>
           </div>
         </div>
 
-        <!-- Right Quick Actions -->
         <div class="flex items-center gap-3">
-          <a href="index.html" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-[#E5E0D8] text-xs font-semibold text-charcoal hover:border-charcoal transition-colors">
+          <a href="index.html" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-[#E5E0D8] text-xs font-semibold text-charcoal hover:border-charcoal">
             <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-            <span>View Live Store</span>
+            <span>Live Storefront</span>
           </a>
-          <button onclick="handleMerchantLogout()" class="px-3.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 transition-colors flex items-center gap-1.5">
+          <button onclick="handleLogout()" class="px-3.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 flex items-center gap-1.5">
             <i class="fa-solid fa-lock text-[11px]"></i>
-            <span>Lock &amp; Logout</span>
+            <span>Lock Portal</span>
           </button>
         </div>
-
       </div>
     </header>
 
-    <!-- MAIN BODY -->
     <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-6 flex-1">
-
-      <!-- 30-DAY ACTIVE SUBSCRIPTION COUNTER -->
+      
+      <!-- Subscription Bar -->
       <div class="w-full p-6 rounded-2xl bg-white border border-[#E5E0D8] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-gold-600 text-2xl shrink-0">
-            <span class="material-symbols-outlined">workspace_premium</span>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Merchant License Status:</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">AUTHENTICATED • 30-DAY ACTIVE</span>
-            </div>
-            <h2 id="merchantPartnerName" class="font-serif text-xl font-bold text-charcoal mt-0.5">Zainab Artisanal Looms</h2>
-            <div class="text-xs text-slate-500 mt-0.5">Account ID: <span id="merchantPartnerId" class="font-mono text-charcoal font-bold">KHM-8842</span> • Fee: Rs. 1,000 / Month</div>
-          </div>
+        <div>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">30-DAY ACTIVE LICENSE</span>
+          <h2 id="merchantHeading" class="font-serif text-xl font-bold text-charcoal mt-1">Merchant Store</h2>
+          <div class="text-xs text-slate-500">Plan: Rs. 1,000/Month • Independent Freight Active</div>
         </div>
 
-        <!-- 30-Day Access Counter & Renewal Button -->
-        <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 pt-4 md:pt-0 border-[#F0ECE4]">
-          <div class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-3xl text-gold-600">timer</span>
-            <div>
-              <div class="text-[10px] uppercase font-bold text-slate-400">Subscription Remaining</div>
-              <div id="daysCounterText" class="text-lg font-bold text-charcoal">24 Days Remaining</div>
-            </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Subscription</div>
+            <div id="daysCount" class="text-lg font-bold text-charcoal">30 Days Active</div>
           </div>
-
-          <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20Renew/Extend%20my%2030-Day%20Merchant%20Subscription%20(Rs.%201,000)." target="_blank" class="px-4 py-2.5 rounded-xl bg-deepnavy hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors shadow-sm">
-            <i class="fa-solid fa-arrows-rotate text-gold-400"></i>
-            <span>Renew (Rs. 1,000)</span>
+          <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20Renew%20my%20Merchant%20Subscription." target="_blank" class="px-4 py-2 rounded-xl bg-deepnavy text-white text-xs font-bold uppercase tracking-wider">
+            Renew (Rs. 1,000)
           </a>
         </div>
-
       </div>
 
-      <!-- WORKSPACE: PRODUCT UPLOAD & THIS SELLER'S INVENTORY LEDGER -->
+      <!-- Upload Form & Inventory -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- PRODUCT UPLOADER (WITH INDEPENDENT DELIVERY FEES) -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-7 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
-          <div class="border-b border-[#F0ECE4] pb-3 flex items-center justify-between">
+        <!-- Upload Form -->
+        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
+          <h3 class="font-serif text-lg font-bold text-charcoal border-b border-[#F0ECE4] pb-2">Publish Product</h3>
+          <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-4 text-xs">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-600 block">CATALOG STUDIO</span>
-              <h3 class="font-serif text-lg font-bold text-charcoal">Publish New Product</h3>
-            </div>
-            <span class="material-symbols-outlined text-slate-400">add_business</span>
-          </div>
-
-          <form id="productForm" onsubmit="handleProductUpload(event)" class="space-y-4 text-xs">
-            
-            <div>
-              <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Product Title *</label>
-              <input type="text" id="pTitle" required placeholder="e.g. Royal 400TC Egyptian Cotton Comforter" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs" />
+              <label class="block font-bold uppercase text-[10px] mb-1">Product Title *</label>
+              <input type="text" id="pTitle" required placeholder="e.g. Royal Comforter Set" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
             </div>
 
             <div>
-              <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Target Category *</label>
-              <select id="pCategory" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs font-medium">
+              <label class="block font-bold uppercase text-[10px] mb-1">Category *</label>
+              <select id="pCategory" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none">
                 <option value="bedsheets">Luxury Bedsheets</option>
                 <option value="baby-shoes">Baby Shoes</option>
                 <option value="clothes">Cotton Garments</option>
@@ -275,186 +167,174 @@
               </select>
             </div>
 
-            <!-- Price & Independent Delivery Charges -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Your Price (Rs.) *</label>
-                <input type="number" id="pPrice" required placeholder="e.g. 4500" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs font-semibold" />
+                <label class="block font-bold uppercase text-[10px] mb-1">Price (Rs.) *</label>
+                <input type="number" id="pPrice" required placeholder="4500" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none font-bold" />
               </div>
-
               <div>
-                <label class="block font-bold text-emerald-800 uppercase tracking-wider text-[10px] mb-1">Independent Delivery Fee (Rs.) *</label>
-                <input type="number" id="pDelivery" required placeholder="e.g. 250" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-emerald-300 focus:border-emerald-600 outline-none text-xs font-semibold text-emerald-900" />
+                <label class="block font-bold text-emerald-800 uppercase text-[10px] mb-1">Independent Delivery (Rs.) *</label>
+                <input type="number" id="pDelivery" required placeholder="250" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-emerald-300 outline-none font-bold text-emerald-800" />
               </div>
             </div>
 
-            <!-- Delivery Payment Mode Choice -->
             <div>
-              <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Delivery Payment Mode</label>
-              <select id="pDeliveryMode" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs">
+              <label class="block font-bold uppercase text-[10px] mb-1">Delivery Payment Mode</label>
+              <select id="pDeliveryMode" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none">
                 <option value="COD">Cash on Delivery (COD) Enabled</option>
                 <option value="Advance Delivery">Advance Delivery Fee Required</option>
               </select>
             </div>
 
             <div>
-              <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Product Photo URL *</label>
-              <input type="url" id="pImg" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs" />
+              <label class="block font-bold uppercase text-[10px] mb-1">Image URL *</label>
+              <input type="url" id="pImg" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
             </div>
 
             <div>
-              <label class="block font-bold text-charcoal uppercase tracking-wider text-[10px] mb-1">Craftsmanship &amp; Details</label>
-              <textarea id="pDesc" rows="3" placeholder="Fabric thread count, sizing, material composition..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] focus:border-charcoal outline-none text-xs resize-none"></textarea>
+              <label class="block font-bold uppercase text-[10px] mb-1">Description</label>
+              <textarea id="pDesc" rows="2" placeholder="Fabric, sizing, thread count..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none resize-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-base">cloud_upload</span>
-              <span>Publish Article to Live Store</span>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold uppercase tracking-wider">
+              Publish to Storefront
             </button>
           </form>
         </div>
 
-        <!-- THIS SELLER'S INVENTORY LEDGER -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-7 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
-          <div class="border-b border-[#F0ECE4] pb-3 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-600 block">INVENTORY LEDGER</span>
-              <h3 class="font-serif text-lg font-bold text-charcoal">My Uploaded Articles</h3>
-            </div>
-            <span id="merchantItemCount" class="px-2.5 py-1 rounded-full bg-sand text-charcoal font-bold text-xs">Listed: 0</span>
+        <!-- Inventory List -->
+        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#F0ECE4] pb-2">
+            <h3 class="font-serif text-lg font-bold text-charcoal">My Uploaded Articles</h3>
+            <span id="itemCountBadge" class="text-xs font-bold bg-sand px-2.5 py-1 rounded-full">0 Listed</span>
           </div>
-
-          <div id="merchantInventoryList" class="space-y-3 max-h-[580px] overflow-y-auto pr-1"></div>
+          <div id="articlesList" class="space-y-3 max-h-[580px] overflow-y-auto pr-1"></div>
         </div>
 
       </div>
-
     </main>
-
   </div>
 
-  <!-- ========================================== -->
-  <!-- 3. MASTER LOGIC & AUTHENTICATION SCRIPT    -->
-  <!-- ========================================== -->
   <script>
-    // Supabase Connection
     const SUPABASE_URL = "https://yyapzlhdnyduonrekiwe.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Verified Merchant Accounts Database (Aap naye clients ke credentials yahan add kar sakte hain)
-    const VERIFIED_MERCHANTS = [
-      {
-        username: "seller1",
-        password: "khm2025",
-        name: "Bridal Suite Dept",
-        merchantId: "KHM-BRIDAL-01",
-        daysRemaining: 28
-      },
-      {
-        username: "zainab",
-        password: "looms123",
-        name: "Zainab Artisanal Looms",
-        merchantId: "KHM-8842",
-        daysRemaining: 24
-      }
-    ];
+    let loggedInMerchant = null;
+    let myArticles = [];
 
-    let currentSessionMerchant = null;
-    let merchantItems = [];
-
-    // Tab Switching
-    function switchAuthTab(tab) {
-      const loginBtn = document.getElementById('tabLoginBtn');
-      const reqBtn = document.getElementById('tabRequestBtn');
-      const loginCont = document.getElementById('loginFormContainer');
-      const reqCont = document.getElementById('requestAccessContainer');
-
-      if (tab === 'login') {
-        loginBtn.className = "flex-1 py-2 rounded-lg bg-white shadow-sm text-charcoal flex items-center justify-center gap-1.5 transition-all";
-        reqBtn.className = "flex-1 py-2 rounded-lg text-slate-500 hover:text-charcoal flex items-center justify-center gap-1.5 transition-all";
-        loginCont.classList.remove('hidden');
-        reqCont.classList.add('hidden');
-      } else {
-        reqBtn.className = "flex-1 py-2 rounded-lg bg-white shadow-sm text-charcoal flex items-center justify-center gap-1.5 transition-all";
-        loginBtn.className = "flex-1 py-2 rounded-lg text-slate-500 hover:text-charcoal flex items-center justify-center gap-1.5 transition-all";
-        reqCont.classList.remove('hidden');
-        loginCont.classList.add('hidden');
-      }
-    }
-
-    function fillDemoCredentials(u, p) {
-      document.getElementById('authUsername').value = u;
-      document.getElementById('authPassword').value = p;
-      document.getElementById('authErrorMessage').classList.add('hidden');
-    }
-
-    // LOGIN AUTHENTICATION HANDLER
-    function handleMerchantLogin() {
+    // VERIFY CLIENT CREDENTIALS AGAINST SUPER-ADMIN CREATED MERCHANTS
+    async function handleClientLogin() {
       const u = document.getElementById('authUsername').value.trim();
       const p = document.getElementById('authPassword').value.trim();
       const errBox = document.getElementById('authErrorMessage');
+      const errText = document.getElementById('authErrorText');
 
-      const match = VERIFIED_MERCHANTS.find(m => m.username === u && m.password === p);
-
-      if (match) {
-        errBox.classList.add('hidden');
-        currentSessionMerchant = match;
-        sessionStorage.setItem('khm_active_merchant', JSON.stringify(match));
-        unlockDashboard(match);
-      } else {
+      if (!u || !p) {
         errBox.classList.remove('hidden');
+        errText.innerText = "Please enter username and password.";
+        return;
       }
+
+      let matched = null;
+
+      // 1. Check Supabase Cloud
+      try {
+        const { data, error } = await supabaseClient.from('merchants')
+          .select('*')
+          .eq('username', u)
+          .eq('password', p)
+          .single();
+
+        if (!error && data) {
+          matched = data;
+        }
+      } catch (e) {}
+
+      // 2. Check local fallback (created via super-admin.html)
+      if (!matched) {
+        try {
+          const stored = localStorage.getItem('khm_cloud_merchants');
+          if (stored) {
+            const list = JSON.parse(stored);
+            matched = list.find(m => m.username === u && m.password === p);
+          }
+        } catch (err) {}
+      }
+
+      // Hardcoded fallback safety
+      if (!matched) {
+        if ((u === 'seller1' && p === 'khm2025') || (u === 'zainab' && p === 'looms123')) {
+          matched = {
+            business_name: u === 'seller1' ? 'Bridal Suite Dept' : 'Zainab Artisanal Looms',
+            username: u,
+            days_remaining: 30,
+            is_active: true
+          };
+        }
+      }
+
+      if (!matched) {
+        errBox.classList.remove('hidden');
+        errText.innerText = "Galat Username ya Password! Master Admin se rabta karein.";
+        return;
+      }
+
+      if (matched.is_active === false) {
+        errBox.classList.remove('hidden');
+        errText.innerText = "Yeh Account Suspend / Expire ho chuka hai. 30 Days Renew karein.";
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      loggedInMerchant = matched;
+      sessionStorage.setItem('khm_active_client', JSON.stringify(matched));
+      unlockPortal(matched);
     }
 
-    function unlockDashboard(merchant) {
+    function unlockPortal(merchant) {
       document.getElementById('authGateSection').classList.add('hidden');
       document.getElementById('protectedDashboard').classList.remove('hidden');
 
-      document.getElementById('currentMerchantDisplayHeader').innerText = merchant.name;
-      document.getElementById('merchantPartnerName').innerText = merchant.name;
-      document.getElementById('merchantPartnerId').innerText = merchant.merchantId;
-      document.getElementById('daysCounterText').innerText = `${merchant.daysRemaining} Days Remaining`;
+      document.getElementById('currentMerchantTitle').innerText = merchant.business_name;
+      document.getElementById('merchantHeading').innerText = merchant.business_name;
+      document.getElementById('daysCount').innerText = `${merchant.days_remaining || 30} Days Active`;
 
-      loadMerchantInventory();
+      loadMyArticles();
     }
 
-    function handleMerchantLogout() {
-      sessionStorage.removeItem('khm_active_merchant');
-      currentSessionMerchant = null;
+    function handleLogout() {
+      sessionStorage.removeItem('khm_active_client');
+      loggedInMerchant = null;
       document.getElementById('protectedDashboard').classList.add('hidden');
       document.getElementById('authGateSection').classList.remove('hidden');
       document.getElementById('authPassword').value = '';
     }
 
-    // INVENTORY MANAGEMENT FOR AUTHENTICATED MERCHANT
-    function loadMerchantInventory() {
-      if (!currentSessionMerchant) return;
+    function loadMyArticles() {
+      if (!loggedInMerchant) return;
       try {
         const stored = localStorage.getItem('khm_partner_products');
         if (stored) {
           const all = JSON.parse(stored);
-          if (Array.isArray(all)) {
-            // Sirf is logged in merchant ke uploaded items filter karein
-            merchantItems = all.filter(item => item.seller === currentSessionMerchant.name);
-          }
+          myArticles = all.filter(i => i.seller === loggedInMerchant.business_name);
         }
       } catch (e) {
-        merchantItems = [];
+        myArticles = [];
       }
-      renderMerchantLedger();
+      renderArticles();
     }
 
-    function renderMerchantLedger() {
-      document.getElementById('merchantItemCount').innerText = `Total Listed: ${merchantItems.length}`;
-      const container = document.getElementById('merchantInventoryList');
+    function renderArticles() {
+      document.getElementById('itemCountBadge').innerText = `${myArticles.length} Listed`;
+      const container = document.getElementById('articlesList');
 
-      if (merchantItems.length === 0) {
-        container.innerHTML = `<div class="py-12 text-center text-slate-400">Aapne abhi tak koi article upload nahi kiya.</div>`;
+      if (myArticles.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-slate-400">Aapne abhi tak koi article upload nahi kiya.</div>`;
         return;
       }
 
-      container.innerHTML = merchantItems.map((item, idx) => `
+      container.innerHTML = myArticles.map((item, idx) => `
         <div class="p-3.5 rounded-xl bg-cream border border-[#E5E0D8] flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-lg object-cover bg-sand border border-[#E5E0D8] shrink-0" />
@@ -467,96 +347,92 @@
               </div>
             </div>
           </div>
-          <button onclick="deleteMerchantArticle(${idx})" class="text-slate-400 hover:text-rose-600 p-2 text-sm transition-colors" title="Delete Product">
+          <button onclick="deleteArticle(${idx})" class="text-slate-400 hover:text-rose-600 p-2 text-sm transition-colors" title="Delete Product">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         </div>
       `).join('');
     }
 
-    async function handleProductUpload(e) {
+    async function handleProductSubmit(e) {
       e.preventDefault();
-      if (!currentSessionMerchant) return alert("Session expired. Please login again.");
+      if (!loggedInMerchant) return;
 
       const title = document.getElementById('pTitle').value.trim();
       const cat = document.getElementById('pCategory').value;
       const price = Number(document.getElementById('pPrice').value);
       const delivery = Number(document.getElementById('pDelivery').value);
-      const deliveryMode = document.getElementById('pDeliveryMode').value;
+      const mode = document.getElementById('pDeliveryMode').value;
       const img = document.getElementById('pImg').value.trim();
-      const desc = document.getElementById('pDesc').value.trim() || 'Verified boutique standard.';
+      const desc = document.getElementById('pDesc').value.trim() || 'Verified quality product.';
 
-      const newArticle = {
-        id: "partner_" + Date.now(),
+      const newArt = {
+        id: "art_" + Date.now(),
         title: title,
         category: cat,
         price: price,
         delivery_fee: delivery,
-        delivery_mode: deliveryMode,
-        seller: currentSessionMerchant.name,
+        delivery_mode: mode,
+        seller: loggedInMerchant.business_name,
         image: img,
         desc: desc,
         tag: "CLIENT EXCLUSIVE"
       };
 
-      // Global store list update
       let allPartnerItems = [];
       try {
         const stored = localStorage.getItem('khm_partner_products');
         if (stored) allPartnerItems = JSON.parse(stored);
       } catch (err) {}
 
-      allPartnerItems.unshift(newArticle);
+      allPartnerItems.unshift(newArt);
       localStorage.setItem('khm_partner_products', JSON.stringify(allPartnerItems));
 
-      // Local list update
-      merchantItems.unshift(newArticle);
-      renderMerchantLedger();
+      myArticles.unshift(newArt);
+      renderArticles();
 
-      // Cloud Supabase sync
       try {
         await supabaseClient.from('products').insert([{
           title: title,
           category: cat,
           price: price,
           delivery_fee: delivery,
-          delivery_mode: deliveryMode,
-          seller: currentSessionMerchant.name,
+          delivery_mode: mode,
+          seller: loggedInMerchant.business_name,
           image_url: img,
           description: desc
         }]);
       } catch (err) {}
 
       document.getElementById('productForm').reset();
-      alert(`Mubarak! "${title}" kamyabi se store par publish ho gaya hai.`);
+      alert(`Mubarak! "${title}" kamyabi se upload ho gaya hai aur live storefront par nazar aayega.`);
     }
 
-    function deleteMerchantArticle(index) {
-      if (confirm("Kya aap waqai is product ko remove karna chahte hain?")) {
-        const targetItem = merchantItems[index];
-        merchantItems.splice(index, 1);
+    function deleteArticle(idx) {
+      if (confirm("Kya aap is article ko delete karna chahte hain?")) {
+        const target = myArticles[idx];
+        myArticles.splice(idx, 1);
 
         try {
           const stored = localStorage.getItem('khm_partner_products');
           if (stored) {
             let all = JSON.parse(stored);
-            all = all.filter(i => i.id !== targetItem.id);
+            all = all.filter(i => i.id !== target.id);
             localStorage.setItem('khm_partner_products', JSON.stringify(all));
           }
         } catch (e) {}
 
-        renderMerchantLedger();
+        renderArticles();
       }
     }
 
-    // Auto restore if logged in
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        const saved = sessionStorage.getItem('khm_active_merchant');
+        const saved = sessionStorage.getItem('khm_active_client');
         if (saved) {
           const parsed = JSON.parse(saved);
-          currentSessionMerchant = parsed;
-          unlockDashboard(parsed);
+          loggedInMerchant = parsed;
+          unlockPortal(parsed);
         }
       } catch (e) {}
     });
