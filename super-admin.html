@@ -51,7 +51,7 @@
             <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">FRONT PAGE HERO SLIDER</span>
             <h2 class="font-serif text-lg font-bold text-white">Blue Section Swipe Images</h2>
           </div>
-          <i class="fa-solid fa-images text-amber-400 text-xl"></i>
+          <span id="sliderCountBadge" class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-400 font-mono text-[10px]">0 Images</span>
         </div>
 
         <!-- Uploaded Slider Images Preview List -->
@@ -60,8 +60,11 @@
         </div>
 
         <div class="space-y-3 text-xs">
-          <label class="block font-bold uppercase tracking-wider text-[10px] text-slate-300">Add Images to Slider (1 by 1 or Multiple)</label>
-          <input type="file" id="heroFileInput" accept="image/*" multiple onchange="addHeroSliderFiles(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" />
+          <input type="file" id="heroFileInput" accept="image/*" multiple onchange="addHeroSliderFiles(event)" class="hidden" />
+          <button onclick="document.getElementById('heroFileInput').click()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add More Images (Multi-Select)</span>
+          </button>
           <button onclick="clearHeroSlider()" class="w-full py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/50 font-bold uppercase tracking-wider transition-all text-[11px]">
             <i class="fa-solid fa-trash-can mr-1"></i> Clear All &amp; Reset to Default
           </button>
@@ -174,7 +177,29 @@
       { id: "m_2", business_name: "Zainab Artisanal Looms", username: "zainab", password: "looms123", days_remaining: 24, plan_price: 1000, is_active: true }
     ];
 
-    // --- HERO SLIDER LOGIC ---
+    function compressSliderImage(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function loadStoreSettings() {
       try {
         const savedSlider = localStorage.getItem('khm_hero_slider');
@@ -194,13 +219,16 @@
       if (!files.length) return;
 
       files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          heroSliderImages.push(evt.target.result);
-          localStorage.setItem('khm_hero_slider', JSON.stringify(heroSliderImages));
-          renderHeroSliderPreviews();
-        };
-        reader.readAsDataURL(file);
+        compressSliderImage(file, 900, function(compressedUrl) {
+          heroSliderImages.push(compressedUrl);
+          try {
+            localStorage.setItem('khm_hero_slider', JSON.stringify(heroSliderImages));
+            renderHeroSliderPreviews();
+          } catch (err) {
+            heroSliderImages.pop();
+            alert("⚠️ Storage limit full! Kuch purani images delete karein.");
+          }
+        });
       });
       e.target.value = "";
     }
@@ -220,6 +248,7 @@
     }
 
     function renderHeroSliderPreviews() {
+      document.getElementById('sliderCountBadge').innerText = `${heroSliderImages.length} Images`;
       const list = document.getElementById('heroSliderPreviewList');
       if (heroSliderImages.length === 0) {
         list.innerHTML = `<div class="col-span-3 py-6 text-center text-slate-500 text-[11px] border border-dashed border-slate-700 rounded-xl">Abhi koi custom image nahi. Default bed image show ho rahi hai.</div>`;
@@ -234,7 +263,6 @@
       `).join('');
     }
 
-    // --- CATEGORY COMING SOON LOGIC ---
     function renderCategoryControls() {
       const container = document.getElementById('categoryControlList');
       container.innerHTML = CATEGORIES_META.map(c => {
@@ -261,7 +289,6 @@
       renderCategoryControls();
     }
 
-    // --- MERCHANTS LOGIC ---
     async function loadMerchants() {
       try {
         const { data, error } = await supabaseClient.from('merchants').select('*').order('created_at', { ascending: false });
