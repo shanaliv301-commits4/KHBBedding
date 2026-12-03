@@ -3,215 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHM Bedding — Merchant Administration Gate</title>
-
-  <!-- Fonts & Icons -->
+  <title>KHM Bedding — Client Partner Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            deepnavy: '#0B132B',
             cream: '#FAF8F5',
-            sand: '#F4F0E8',
-            charcoal: '#0F172A',
-            deepnavy: '#071426',
-            gold: { 300: '#E5C07B', 400: '#D4AF37', 500: '#B8860B', 600: '#9A6F04' }
+            gold: '#D4AF37'
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            serif: ['"Playfair Display"', 'serif']
           }
         }
       }
     };
   </script>
-
-  <!-- Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="antialiased min-h-screen flex flex-col justify-between bg-[#FAF8F5] text-charcoal">
+<body class="bg-cream text-slate-900 min-h-screen flex flex-col">
 
-  <!-- 1. LOCKED SECURITY GATE (CLIENT LOGIN) -->
-  <section id="authGateSection" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#FAF8F5] via-[#F3EFEA] to-[#EBE4D8]">
-    <div class="w-full max-w-md bg-white rounded-3xl border border-[#E5E0D8] shadow-2xl p-6 sm:p-8 relative overflow-hidden">
-      
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-300 via-gold-500 to-amber-700"></div>
-
-      <div class="text-center pt-2 pb-6">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand border border-[#E5E0D8] text-[10px] font-bold uppercase tracking-widest text-gold-600 mb-3">
-          <span class="material-symbols-outlined text-xs text-gold-500">lock</span>
-          <span>Verified Merchant Gate</span>
-        </div>
-        <h1 class="font-serif text-3xl font-bold tracking-tight text-charcoal">KHM Bedding</h1>
-        <p class="text-[11px] uppercase tracking-widest text-slate-500 mt-1 font-semibold">Couture Merchant Portal</p>
+  <!-- LOGIN GATE -->
+  <div id="loginGate" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-[#E5E0D8] p-8 shadow-xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-deepnavy text-gold flex items-center justify-center text-2xl font-bold shadow-md">KHM</div>
+        <h1 class="font-serif text-2xl font-bold text-deepnavy">Partner Security Gate</h1>
+        <p class="text-xs text-slate-500">Apna Merchant Username aur Password darj karein.</p>
       </div>
 
-      <div class="space-y-4 text-xs">
+      <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
         <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Merchant Username</label>
-          <div class="relative">
-            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">person</span>
-            <input type="text" id="authUsername" placeholder="Aapka diya hua username" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none font-medium text-xs" />
-          </div>
+          <label class="block font-bold uppercase text-[10px] text-slate-600 mb-1">Username *</label>
+          <input type="text" id="loginUser" required placeholder="e.g. seller1" class="w-full px-4 py-3 rounded-xl bg-cream border border-[#E5E0D8] outline-none focus:border-deepnavy" />
         </div>
-
         <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
-          <div class="relative">
-            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">password</span>
-            <input type="password" id="authPassword" placeholder="••••••••••••" class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-sand/70 border border-[#E5E0D8] focus:border-charcoal outline-none font-medium text-xs" />
-          </div>
+          <label class="block font-bold uppercase text-[10px] text-slate-600 mb-1">Password *</label>
+          <input type="password" id="loginPass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-cream border border-[#E5E0D8] outline-none focus:border-deepnavy" />
         </div>
-
-        <div id="authErrorMessage" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium flex items-center gap-2">
-          <i class="fa-solid fa-circle-exclamation shrink-0"></i>
-          <span id="authErrorText">Invalid username or password!</span>
-        </div>
-
-        <button onclick="handleClientLogin()" id="btnLogin" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
-          <span>Authorize Portal Entry</span>
-          <i class="fa-solid fa-arrow-right text-[11px] text-gold-400"></i>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition-all shadow-md">
+          Unlock Partner Dashboard
         </button>
+      </form>
 
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2 mt-4">
-          <div class="flex items-center justify-between font-bold text-[11px] text-emerald-800">
-            <span>Don't have access?</span>
-            <span>Rs. 1,000 / mo</span>
-          </div>
-          <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20subscribe%20to%20KHM%20Bedding%20Merchant%20Portal%20(Rs.%201000/month).%20Please%20issue%20my%20login%20details." target="_blank" class="block text-center py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition-colors">
-            <i class="fa-brands fa-whatsapp mr-1"></i> Apply on WhatsApp (03049141244)
-          </a>
+      <div class="pt-4 border-t border-[#E5E0D8] text-center space-y-2">
+        <p class="text-[11px] text-slate-500">Naya Partner Account (Rs. 1,000/month) hasil karne ke liye:</p>
+        <a href="https://wa.me/923049141244?text=Salam!%20Mujhe%20KHM%20Bedding%20ka%20Partner%20Admin%20Account%20chahiye." target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+          <i class="fa-brands fa-whatsapp"></i> Request Access on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (HIDDEN UNTIL LOGIN) -->
+  <div id="dashboardView" class="hidden flex-1 flex flex-col">
+    <header class="bg-deepnavy text-white px-6 py-4 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gold text-deepnavy flex items-center justify-center font-extrabold text-sm">KHM</div>
+        <div>
+          <h2 id="merchantTitle" class="font-serif font-bold text-base">Partner Inventory</h2>
+          <span class="text-[10px] text-emerald-400 font-semibold">● Active 30-Day Subscription</span>
         </div>
       </div>
-
-    </div>
-  </section>
-
-  <!-- 2. PROTECTED CLIENT DASHBOARD (AUTHENTICATED) -->
-  <div id="protectedDashboard" class="hidden flex-1 flex flex-col">
-    <header class="w-full bg-white border-b border-[#E5E0D8] sticky top-0 z-40 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-deepnavy text-gold-400 flex items-center justify-center font-serif font-bold text-lg">K</div>
-          <div>
-            <span class="font-serif font-bold text-base text-charcoal">KHM BEDDING</span>
-            <span class="text-[9px] uppercase tracking-widest text-gold-600 block font-bold">MERCHANT: <span id="currentMerchantTitle">Atelier</span></span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <a href="index.html" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-[#E5E0D8] text-xs font-semibold text-charcoal hover:border-charcoal">
-            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-            <span>Live Storefront</span>
-          </a>
-          <button onclick="handleLogout()" class="px-3.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 flex items-center gap-1.5">
-            <i class="fa-solid fa-lock text-[11px]"></i>
-            <span>Lock Portal</span>
-          </button>
-        </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">View Store</a>
+        <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold">Logout</button>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-6 flex-1">
+    <main class="max-w-6xl mx-auto w-full p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
       
-      <!-- Subscription Bar -->
-      <div class="w-full p-6 rounded-2xl bg-white border border-[#E5E0D8] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">30-DAY ACTIVE LICENSE</span>
-          <h2 id="merchantHeading" class="font-serif text-xl font-bold text-charcoal mt-1">Merchant Store</h2>
-          <div class="text-xs text-slate-500">Plan: Rs. 1,000/Month • Independent Freight Active</div>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <div class="text-right">
-            <div class="text-[10px] uppercase font-bold text-slate-400">Subscription</div>
-            <div id="daysCount" class="text-lg font-bold text-charcoal">30 Days Active</div>
+      <!-- ADD PRODUCT FORM -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E5E0D8] p-6 shadow-sm space-y-4">
+        <h3 class="font-serif text-lg font-bold text-deepnavy border-b border-[#E5E0D8] pb-3">Add New Product</h3>
+        <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold uppercase text-[10px] mb-1">Product Title *</label>
+            <input type="text" id="pTitle" required placeholder="e.g. Royal 400TC Bridal Bedsheet" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
           </div>
-          <a href="https://wa.me/923049141244?text=Salam!%20I%20want%20to%20Renew%20my%20Merchant%20Subscription." target="_blank" class="px-4 py-2 rounded-xl bg-deepnavy text-white text-xs font-bold uppercase tracking-wider">
-            Renew (Rs. 1,000)
-          </a>
-        </div>
-      </div>
-
-      <!-- Upload Form & Inventory -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Upload Form -->
-        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
-          <h3 class="font-serif text-lg font-bold text-charcoal border-b border-[#F0ECE4] pb-2">Publish Product</h3>
-          <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-4 text-xs">
-            <div>
-              <label class="block font-bold uppercase text-[10px] mb-1">Product Title *</label>
-              <input type="text" id="pTitle" required placeholder="e.g. Royal Comforter Set" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
-            </div>
-
+          <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-bold uppercase text-[10px] mb-1">Category *</label>
-              <select id="pCategory" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none">
+              <select id="pCat" class="w-full px-3 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none">
                 <option value="bedsheets">Luxury Bedsheets</option>
                 <option value="baby-shoes">Baby Shoes</option>
                 <option value="clothes">Cotton Garments</option>
-                <option value="premium-clothes">Premium Clothes &amp; Couture</option>
+                <option value="premium-clothes">Premium Couture</option>
                 <option value="handmade-items">Handmade Crafts</option>
                 <option value="desi-product">Desi Organics</option>
                 <option value="desi-phakki">Herbal Phakki</option>
               </select>
             </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-bold uppercase text-[10px] mb-1">Price (Rs.) *</label>
-                <input type="number" id="pPrice" required placeholder="4500" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none font-bold" />
-              </div>
-              <div>
-                <label class="block font-bold text-emerald-800 uppercase text-[10px] mb-1">Independent Delivery (Rs.) *</label>
-                <input type="number" id="pDelivery" required placeholder="250" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-emerald-300 outline-none font-bold text-emerald-800" />
-              </div>
-            </div>
-
             <div>
-              <label class="block font-bold uppercase text-[10px] mb-1">Delivery Payment Mode</label>
-              <select id="pDeliveryMode" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none">
-                <option value="COD">Cash on Delivery (COD) Enabled</option>
-                <option value="Advance Delivery">Advance Delivery Fee Required</option>
-              </select>
+              <label class="block font-bold uppercase text-[10px] mb-1">Price (Rs.) *</label>
+              <input type="number" id="pPrice" required placeholder="3500" class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
             </div>
-
-            <div>
-              <label class="block font-bold uppercase text-[10px] mb-1">Image URL *</label>
-              <input type="url" id="pImg" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
-            </div>
-
-            <div>
-              <label class="block font-bold uppercase text-[10px] mb-1">Description</label>
-              <textarea id="pDesc" rows="2" placeholder="Fabric, sizing, thread count..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none resize-none"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-900 text-white font-bold uppercase tracking-wider">
-              Publish to Storefront
-            </button>
-          </form>
-        </div>
-
-        <!-- Inventory List -->
-        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E5E0D8] shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-[#F0ECE4] pb-2">
-            <h3 class="font-serif text-lg font-bold text-charcoal">My Uploaded Articles</h3>
-            <span id="itemCountBadge" class="text-xs font-bold bg-sand px-2.5 py-1 rounded-full">0 Listed</span>
           </div>
-          <div id="articlesList" class="space-y-3 max-h-[580px] overflow-y-auto pr-1"></div>
-        </div>
+          <div>
+            <label class="block font-bold uppercase text-[10px] mb-1">Delivery Fee (Rs.) *</label>
+            <input type="number" id="pDelivery" value="250" required class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
+          </div>
 
+          <!-- DIRECT IMAGE UPLOAD OR URL -->
+          <div>
+            <label class="block font-bold uppercase text-[10px] mb-1">Product Image (Upload File OR Paste URL) *</label>
+            <input type="file" id="pImgFile" accept="image/*" onchange="handleProductFile(event)" class="w-full mb-2 text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-deepnavy file:text-white cursor-pointer" />
+            <input type="url" id="pImg" placeholder="Ya phir Image URL paste karein..." class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
+            <img id="pImgPreview" class="hidden mt-2 w-20 h-20 rounded-lg object-cover border border-[#E5E0D8]" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition-all shadow-md">
+            + Publish Product Live
+          </button>
+        </form>
       </div>
+
+      <!-- PARTNER PRODUCTS LIST -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E5E0D8] p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
+          <h3 class="font-serif text-lg font-bold text-deepnavy">Your Published Products</h3>
+          <span id="prodCount" class="px-2.5 py-1 rounded-full bg-cream text-deepnavy font-bold text-xs">0 Items</span>
+        </div>
+        <div id="partnerProductsList" class="space-y-3 max-h-[500px] overflow-y-auto"></div>
+      </div>
+
     </main>
   </div>
 
@@ -220,222 +141,117 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let loggedInMerchant = null;
-    let myArticles = [];
+    let uploadedProductBase64 = "";
+    let partnerProducts = [];
 
-    // VERIFY CLIENT CREDENTIALS AGAINST SUPER-ADMIN CREATED MERCHANTS
-    async function handleClientLogin() {
-      const u = document.getElementById('authUsername').value.trim();
-      const p = document.getElementById('authPassword').value.trim();
-      const errBox = document.getElementById('authErrorMessage');
-      const errText = document.getElementById('authErrorText');
+    function handleProductFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedProductBase64 = evt.target.result;
+        const prev = document.getElementById('pImgPreview');
+        prev.src = uploadedProductBase64;
+        prev.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
 
-      if (!u || !p) {
-        errBox.classList.remove('hidden');
-        errText.innerText = "Please enter username and password.";
-        return;
-      }
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
 
-      let matched = null;
-
-      // 1. Check Supabase Cloud
+      let merchants = [];
       try {
-        const { data, error } = await supabaseClient.from('merchants')
-          .select('*')
-          .eq('username', u)
-          .eq('password', p)
-          .single();
+        const { data } = await supabaseClient.from('merchants').select('*');
+        if (data && data.length > 0) merchants = data;
+      } catch (err) {}
 
-        if (!error && data) {
-          matched = data;
-        }
-      } catch (e) {}
-
-      // 2. Check local fallback (created via super-admin.html)
-      if (!matched) {
-        try {
-          const stored = localStorage.getItem('khm_cloud_merchants');
-          if (stored) {
-            const list = JSON.parse(stored);
-            matched = list.find(m => m.username === u && m.password === p);
-          }
-        } catch (err) {}
+      if (merchants.length === 0) {
+        const saved = localStorage.getItem('khm_cloud_merchants');
+        merchants = saved ? JSON.parse(saved) : [
+          { business_name: "Bridal Suite Dept", username: "seller1", password: "khm2025", is_active: true },
+          { business_name: "Zainab Artisanal Looms", username: "zainab", password: "looms123", is_active: true }
+        ];
       }
 
-      // Hardcoded fallback safety
-      if (!matched) {
-        if ((u === 'seller1' && p === 'khm2025') || (u === 'zainab' && p === 'looms123')) {
-          matched = {
-            business_name: u === 'seller1' ? 'Bridal Suite Dept' : 'Zainab Artisanal Looms',
-            username: u,
-            days_remaining: 30,
-            is_active: true
-          };
-        }
-      }
+      const found = merchants.find(m => m.username === u && m.password === p);
+      if (!found) return alert("❌ Ghalat Username ya Password!");
+      if (!found.is_active) return alert("⛔ Aapka account suspend hai. Super Admin se rabta karein.");
 
-      if (!matched) {
-        errBox.classList.remove('hidden');
-        errText.innerText = "Galat Username ya Password! Master Admin se rabta karein.";
-        return;
-      }
-
-      if (matched.is_active === false) {
-        errBox.classList.remove('hidden');
-        errText.innerText = "Yeh Account Suspend / Expire ho chuka hai. 30 Days Renew karein.";
-        return;
-      }
-
-      errBox.classList.add('hidden');
-      loggedInMerchant = matched;
-      sessionStorage.setItem('khm_active_client', JSON.stringify(matched));
-      unlockPortal(matched);
+      document.getElementById('merchantTitle').innerText = found.business_name;
+      document.getElementById('loginGate').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      loadPartnerProducts();
     }
 
-    function unlockPortal(merchant) {
-      document.getElementById('authGateSection').classList.add('hidden');
-      document.getElementById('protectedDashboard').classList.remove('hidden');
-
-      document.getElementById('currentMerchantTitle').innerText = merchant.business_name;
-      document.getElementById('merchantHeading').innerText = merchant.business_name;
-      document.getElementById('daysCount').innerText = `${merchant.days_remaining || 30} Days Active`;
-
-      loadMyArticles();
+    function logout() {
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('loginGate').classList.remove('hidden');
     }
 
-    function handleLogout() {
-      sessionStorage.removeItem('khm_active_client');
-      loggedInMerchant = null;
-      document.getElementById('protectedDashboard').classList.add('hidden');
-      document.getElementById('authGateSection').classList.remove('hidden');
-      document.getElementById('authPassword').value = '';
-    }
-
-    function loadMyArticles() {
-      if (!loggedInMerchant) return;
+    function loadPartnerProducts() {
       try {
-        const stored = localStorage.getItem('khm_partner_products');
-        if (stored) {
-          const all = JSON.parse(stored);
-          myArticles = all.filter(i => i.seller === loggedInMerchant.business_name);
-        }
-      } catch (e) {
-        myArticles = [];
-      }
-      renderArticles();
+        const saved = localStorage.getItem('khm_partner_products');
+        partnerProducts = saved ? JSON.parse(saved) : [];
+      } catch (e) { partnerProducts = []; }
+      renderPartnerProducts();
     }
 
-    function renderArticles() {
-      document.getElementById('itemCountBadge').innerText = `${myArticles.length} Listed`;
-      const container = document.getElementById('articlesList');
-
-      if (myArticles.length === 0) {
-        container.innerHTML = `<div class="py-10 text-center text-slate-400">Aapne abhi tak koi article upload nahi kiya.</div>`;
+    function renderPartnerProducts() {
+      document.getElementById('prodCount').innerText = `${partnerProducts.length} Items`;
+      const list = document.getElementById('partnerProductsList');
+      if (partnerProducts.length === 0) {
+        list.innerHTML = `<div class="py-10 text-center text-slate-400 text-xs">Abhi koi product add nahi kiya gaya.</div>`;
         return;
       }
-
-      container.innerHTML = myArticles.map((item, idx) => `
-        <div class="p-3.5 rounded-xl bg-cream border border-[#E5E0D8] flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-lg object-cover bg-sand border border-[#E5E0D8] shrink-0" />
-            <div class="min-w-0">
-              <h4 class="font-serif font-bold text-xs text-charcoal truncate">${item.title}</h4>
-              <div class="text-[10px] text-slate-500">${item.category} • <span class="font-semibold text-charcoal">${item.delivery_mode}</span></div>
-              <div class="text-xs font-bold text-charcoal mt-0.5">
-                Rs. ${Number(item.price).toLocaleString()} 
-                <span class="text-emerald-700 text-[10px] font-semibold">(Delivery: Rs. ${item.delivery_fee})</span>
-              </div>
+      list.innerHTML = partnerProducts.map((p, idx) => `
+        <div class="p-3 rounded-xl border border-[#E5E0D8] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover" />
+            <div>
+              <div class="text-xs font-bold text-deepnavy">${p.title}</div>
+              <div class="text-[11px] text-slate-500">Rs. ${p.price} • Del: Rs. ${p.delivery_fee}</div>
             </div>
           </div>
-          <button onclick="deleteArticle(${idx})" class="text-slate-400 hover:text-rose-600 p-2 text-sm transition-colors" title="Delete Product">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
+          <button onclick="deleteProduct(${idx})" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs"><i class="fa-solid fa-trash-can"></i></button>
         </div>
       `).join('');
     }
 
     async function handleProductSubmit(e) {
       e.preventDefault();
-      if (!loggedInMerchant) return;
-
       const title = document.getElementById('pTitle').value.trim();
-      const cat = document.getElementById('pCategory').value;
+      const category = document.getElementById('pCat').value;
       const price = Number(document.getElementById('pPrice').value);
-      const delivery = Number(document.getElementById('pDelivery').value);
-      const mode = document.getElementById('pDeliveryMode').value;
-      const img = document.getElementById('pImg').value.trim();
-      const desc = document.getElementById('pDesc').value.trim() || 'Verified quality product.';
+      const delivery_fee = Number(document.getElementById('pDelivery').value) || 250;
+      const image = uploadedProductBase64 || document.getElementById('pImg').value.trim();
 
-      const newArt = {
-        id: "art_" + Date.now(),
-        title: title,
-        category: cat,
-        price: price,
-        delivery_fee: delivery,
-        delivery_mode: mode,
-        seller: loggedInMerchant.business_name,
-        image: img,
-        desc: desc,
-        tag: "CLIENT EXCLUSIVE"
-      };
+      if (!image) return alert("Please upload an image or paste an Image URL!");
 
-      let allPartnerItems = [];
-      try {
-        const stored = localStorage.getItem('khm_partner_products');
-        if (stored) allPartnerItems = JSON.parse(stored);
-      } catch (err) {}
-
-      allPartnerItems.unshift(newArt);
-      localStorage.setItem('khm_partner_products', JSON.stringify(allPartnerItems));
-
-      myArticles.unshift(newArt);
-      renderArticles();
+      const newProd = { id: "partner_" + Date.now(), title, category, price, delivery_fee, image, badge: "NEW", badgeColor: "bg-brand-blue" };
+      partnerProducts.unshift(newProd);
+      localStorage.setItem('khm_partner_products', JSON.stringify(partnerProducts));
 
       try {
-        await supabaseClient.from('products').insert([{
-          title: title,
-          category: cat,
-          price: price,
-          delivery_fee: delivery,
-          delivery_mode: mode,
-          seller: loggedInMerchant.business_name,
-          image_url: img,
-          description: desc
-        }]);
+        await supabaseClient.from('products').insert([{ title, category, price, delivery_fee, image_url: image }]);
       } catch (err) {}
 
+      uploadedProductBase64 = "";
+      document.getElementById('pImgPreview').classList.add('hidden');
       document.getElementById('productForm').reset();
-      alert(`Mubarak! "${title}" kamyabi se upload ho gaya hai aur live storefront par nazar aayega.`);
+      renderPartnerProducts();
+      alert("✅ Product live publish ho gaya hai!");
     }
 
-    function deleteArticle(idx) {
-      if (confirm("Kya aap is article ko delete karna chahte hain?")) {
-        const target = myArticles[idx];
-        myArticles.splice(idx, 1);
-
-        try {
-          const stored = localStorage.getItem('khm_partner_products');
-          if (stored) {
-            let all = JSON.parse(stored);
-            all = all.filter(i => i.id !== target.id);
-            localStorage.setItem('khm_partner_products', JSON.stringify(all));
-          }
-        } catch (e) {}
-
-        renderArticles();
+    function deleteProduct(idx) {
+      if (confirm("Delete this product?")) {
+        partnerProducts.splice(idx, 1);
+        localStorage.setItem('khm_partner_products', JSON.stringify(partnerProducts));
+        renderPartnerProducts();
       }
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const saved = sessionStorage.getItem('khm_active_client');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          loggedInMerchant = parsed;
-          unlockPortal(parsed);
-        }
-      } catch (e) {}
-    });
   </script>
 </body>
 </html>
