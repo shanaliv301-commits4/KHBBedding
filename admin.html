@@ -109,6 +109,10 @@
             <label class="block font-bold uppercase text-[10px] mb-1">Delivery Fee (Rs.) *</label>
             <input type="number" id="pDelivery" value="250" required class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-[#E5E0D8] outline-none" />
           </div>
+          <div>
+            <label class="block font-bold uppercase text-[10px] mb-1">Product Description</label>
+            <textarea id="pDesc" rows="2" placeholder="Fabric quality, size, ya special details likhein..." class="w-full px-3.5 py-2 rounded-lg bg-cream border border-[#E5E0D8] outline-none"></textarea>
+          </div>
 
           <!-- DIRECT IMAGE UPLOAD OR URL -->
           <div>
@@ -118,7 +122,7 @@
             <img id="pImgPreview" class="hidden mt-2 w-20 h-20 rounded-lg object-cover border border-[#E5E0D8]" />
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition-all shadow-md">
+          <button type="submit" id="publishBtn" class="w-full py-3.5 rounded-xl bg-deepnavy hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition-all shadow-md">
             + Publish Product Live
           </button>
         </form>
@@ -144,17 +148,39 @@
     let uploadedProductBase64 = "";
     let partnerProducts = [];
 
+    // Compress image so it never exceeds localStorage limits
+    function compressImage(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function handleProductFile(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        uploadedProductBase64 = evt.target.result;
+      compressImage(file, 600, function(compressedDataUrl) {
+        uploadedProductBase64 = compressedDataUrl;
         const prev = document.getElementById('pImgPreview');
         prev.src = uploadedProductBase64;
         prev.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
+      });
     }
 
     async function handleLogin(e) {
@@ -222,27 +248,43 @@
 
     async function handleProductSubmit(e) {
       e.preventDefault();
+      const btn = document.getElementById('publishBtn');
       const title = document.getElementById('pTitle').value.trim();
       const category = document.getElementById('pCat').value;
       const price = Number(document.getElementById('pPrice').value);
       const delivery_fee = Number(document.getElementById('pDelivery').value) || 250;
+      const desc = document.getElementById('pDesc').value.trim() || "Verified KHM Bedding product.";
       const image = uploadedProductBase64 || document.getElementById('pImg').value.trim();
 
-      if (!image) return alert("Please upload an image or paste an Image URL!");
+      if (!image) return alert("⚠️ Please upload an image or paste an Image URL!");
 
-      const newProd = { id: "partner_" + Date.now(), title, category, price, delivery_fee, image, badge: "NEW", badgeColor: "bg-brand-blue" };
+      btn.disabled = true;
+      btn.innerText = "Publishing...";
+
+      const newProd = { id: "partner_" + Date.now(), title, category, price, delivery_fee, desc, image, badge: "NEW", badgeColor: "bg-brand-blue" };
       partnerProducts.unshift(newProd);
-      localStorage.setItem('khm_partner_products', JSON.stringify(partnerProducts));
 
       try {
-        await supabaseClient.from('products').insert([{ title, category, price, delivery_fee, image_url: image }]);
+        localStorage.setItem('khm_partner_products', JSON.stringify(partnerProducts));
+      } catch (storageErr) {
+        partnerProducts.shift();
+        btn.disabled = false;
+        btn.innerText = "+ Publish Product Live";
+        return alert("⚠️ Browser storage full ho gayi hai. Purane products delete karein ya choti image use karein.");
+      }
+
+      try {
+        await supabaseClient.from('products').insert([{ title, category, price, delivery_fee, description: desc, image_url: image }]);
       } catch (err) {}
 
       uploadedProductBase64 = "";
       document.getElementById('pImgPreview').classList.add('hidden');
       document.getElementById('productForm').reset();
       renderPartnerProducts();
-      alert("✅ Product live publish ho gaya hai!");
+
+      btn.disabled = false;
+      btn.innerText = "+ Publish Product Live";
+      alert("✅ Product kamyabi se add aur live publish ho gaya hai!");
     }
 
     function deleteProduct(idx) {
