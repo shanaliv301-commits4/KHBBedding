@@ -23,7 +23,7 @@
       <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center font-bold text-xl">👑</div>
       <div>
         <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">KHM Bedding — Master Console</h1>
-        <p class="text-[11px] text-amber-400/80 font-mono tracking-widest uppercase font-semibold">Super Admin • Merchants, Hero &amp; Categories</p>
+        <p class="text-[11px] text-amber-400/80 font-mono tracking-widest uppercase font-semibold">Super Admin • Merchants, Hero Slider &amp; Categories</p>
       </div>
     </div>
     <div class="flex items-center gap-2">
@@ -41,29 +41,29 @@
   <!-- MAIN WORKSPACE -->
   <main class="max-w-6xl mx-auto w-full my-8 space-y-8">
 
-    <!-- ROW 1: STOREFRONT CONTROLS (HERO IMAGE + CATEGORY COMING SOON) -->
+    <!-- ROW 1: STOREFRONT CONTROLS (HERO SLIDER + CATEGORY COMING SOON) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- HERO BANNER IMAGE UPLOADER -->
+      <!-- HERO BANNER MULTI-IMAGE SLIDER UPLOADER -->
       <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">FRONT PAGE HERO</span>
-            <h2 class="font-serif text-lg font-bold text-white">Blue Section Image</h2>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">FRONT PAGE HERO SLIDER</span>
+            <h2 class="font-serif text-lg font-bold text-white">Blue Section Swipe Images</h2>
           </div>
-          <i class="fa-solid fa-image text-amber-400 text-xl"></i>
+          <i class="fa-solid fa-images text-amber-400 text-xl"></i>
         </div>
 
-        <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-800 h-44 relative">
-          <img id="heroPreviewImg" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Hero Preview" />
+        <!-- Uploaded Slider Images Preview List -->
+        <div id="heroSliderPreviewList" class="grid grid-cols-3 gap-2">
+          <!-- Rendered by JS -->
         </div>
 
         <div class="space-y-3 text-xs">
-          <label class="block font-bold uppercase tracking-wider text-[10px] text-slate-300">Upload New Hero Image (PC / Mobile Gallery)</label>
-          <input type="file" id="heroFileInput" accept="image/*" onchange="previewHeroFile(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" />
-          <button onclick="saveHeroImage()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-            <span>Save &amp; Update Front Page Image</span>
+          <label class="block font-bold uppercase tracking-wider text-[10px] text-slate-300">Add Images to Slider (1 by 1 or Multiple)</label>
+          <input type="file" id="heroFileInput" accept="image/*" multiple onchange="addHeroSliderFiles(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer" />
+          <button onclick="clearHeroSlider()" class="w-full py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/50 font-bold uppercase tracking-wider transition-all text-[11px]">
+            <i class="fa-solid fa-trash-can mr-1"></i> Clear All &amp; Reset to Default
           </button>
         </div>
       </div>
@@ -166,7 +166,7 @@
     ];
 
     let comingSoonMap = {};
-    let pendingHeroBase64 = null;
+    let heroSliderImages = [];
     let merchants = [];
 
     const INITIAL_DEFAULTS = [
@@ -174,12 +174,14 @@
       { id: "m_2", business_name: "Zainab Artisanal Looms", username: "zainab", password: "looms123", days_remaining: 24, plan_price: 1000, is_active: true }
     ];
 
-    // --- HERO IMAGE LOGIC ---
+    // --- HERO SLIDER LOGIC ---
     function loadStoreSettings() {
-      const savedHero = localStorage.getItem('khm_hero_image');
-      if (savedHero) {
-        document.getElementById('heroPreviewImg').src = savedHero;
-      }
+      try {
+        const savedSlider = localStorage.getItem('khm_hero_slider');
+        if (savedSlider) heroSliderImages = JSON.parse(savedSlider);
+      } catch (e) { heroSliderImages = []; }
+      renderHeroSliderPreviews();
+
       try {
         const savedCat = localStorage.getItem('khm_coming_soon_cats');
         if (savedCat) comingSoonMap = JSON.parse(savedCat);
@@ -187,21 +189,49 @@
       renderCategoryControls();
     }
 
-    function previewHeroFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        pendingHeroBase64 = evt.target.result;
-        document.getElementById('heroPreviewImg').src = pendingHeroBase64;
-      };
-      reader.readAsDataURL(file);
+    function addHeroSliderFiles(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          heroSliderImages.push(evt.target.result);
+          localStorage.setItem('khm_hero_slider', JSON.stringify(heroSliderImages));
+          renderHeroSliderPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
     }
 
-    function saveHeroImage() {
-      if (!pendingHeroBase64) return alert("Pehle koi image select karein!");
-      localStorage.setItem('khm_hero_image', pendingHeroBase64);
-      alert("✅ Hero Image update ho gayi hai! Ab index.html par bed ki jagah yehi image show hogi.");
+    function removeHeroSlide(idx) {
+      heroSliderImages.splice(idx, 1);
+      localStorage.setItem('khm_hero_slider', JSON.stringify(heroSliderImages));
+      renderHeroSliderPreviews();
+    }
+
+    function clearHeroSlider() {
+      if (confirm("Tamam slider images delete karke default bed image lagayein?")) {
+        heroSliderImages = [];
+        localStorage.removeItem('khm_hero_slider');
+        renderHeroSliderPreviews();
+      }
+    }
+
+    function renderHeroSliderPreviews() {
+      const list = document.getElementById('heroSliderPreviewList');
+      if (heroSliderImages.length === 0) {
+        list.innerHTML = `<div class="col-span-3 py-6 text-center text-slate-500 text-[11px] border border-dashed border-slate-700 rounded-xl">Abhi koi custom image nahi. Default bed image show ho rahi hai.</div>`;
+        return;
+      }
+      list.innerHTML = heroSliderImages.map((img, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-700 h-20 group">
+          <img src="${img}" class="w-full h-full object-cover" />
+          <button onclick="removeHeroSlide(${i})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center opacity-90 hover:opacity-100">✕</button>
+          <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono text-white">#${i + 1}</span>
+        </div>
+      `).join('');
     }
 
     // --- CATEGORY COMING SOON LOGIC ---
