@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KHM Bedding — Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -24,15 +23,13 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="Search products..."
-        class="w-full sm:w-80 border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        placeholder="Search luxury bedsheets, bridal sets, kids wear..."
+        class="w-full sm:w-96 border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
     </div>
 
     <!-- Categories Bar -->
-    <div id="categoriesContainer" class="flex flex-wrap gap-2 items-center">
-      <!-- Categories yahan Supabase se load hongi -->
-    </div>
+    <div id="categoriesContainer" class="flex flex-wrap gap-2 items-center"></div>
 
     <!-- Budget Filter -->
     <div class="bg-white p-4 rounded-xl shadow-sm flex flex-wrap gap-2 items-center">
@@ -50,26 +47,59 @@
     </div>
 
     <!-- Products Grid -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-      <p class="col-span-full text-center text-gray-500 py-8">Loading products from Supabase...</p>
-    </div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
 
   </div>
 
   <script>
-    // Supabase Credentials
     const SUPABASE_URL = "https://yyapzlhdnyduonrekiwe.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let allCategories = [];
+    // Fallback Categories (Taake website kabhi khali na dikhe)
+    const DEFAULT_CATEGORIES = [
+      { name: "Luxury Bedsheets", slug: "luxury-bedsheets", is_active: false, coming_soon: true },
+      { name: "Baby Shoes", slug: "baby-shoes", is_active: false, coming_soon: true },
+      { name: "Cotton Garments", slug: "cotton-garments", is_active: false, coming_soon: true },
+      { name: "Premium Couture", slug: "premium-couture", is_active: false, coming_soon: true },
+      { name: "Handmade Crafts", slug: "handmade-crafts", is_active: false, coming_soon: true },
+      { name: "Desi Organics", slug: "desi-organics", is_active: true, coming_soon: false },
+      { name: "Herbal Phakki", slug: "herbal-phakki", is_active: true, coming_soon: false }
+    ];
+
+    // Fallback Products (Sirf active categories ki products)
+    const DEFAULT_PRODUCTS = [
+      {
+        title: "Organic Multani Herbal Phakki 300g",
+        category_slug: "herbal-phakki",
+        price: 950,
+        original_price: 1250,
+        image_url: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80",
+        is_active: true
+      },
+      {
+        title: "Cold-Pressed Pure Mustard Seed Oil 1L",
+        category_slug: "desi-organics",
+        price: 950,
+        original_price: 1200,
+        image_url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&q=80",
+        is_active: true
+      }
+    ];
+
+    let allCategories = [...DEFAULT_CATEGORIES];
     let allProducts = [];
     let selectedCategory = "all";
     let selectedBudget = "all";
     let searchQuery = "";
 
-    // Page load par Supabase se data fetch karein
     document.addEventListener("DOMContentLoaded", () => {
+      // Pehle default data render karein taake screen foran load ho
+      filterAndSetProducts(DEFAULT_PRODUCTS);
+      renderCategories();
+      renderProducts();
+
+      // Phir background mein Supabase se live data check karein
       fetchStoreData();
 
       document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -78,43 +108,44 @@
       });
     });
 
+    function filterAndSetProducts(rawProducts) {
+      const activeSlugs = allCategories
+        .filter(cat => cat.is_active === true && cat.coming_soon !== true)
+        .map(cat => (cat.slug || "").toLowerCase());
+
+      allProducts = (rawProducts || []).filter(p =>
+        p.is_active === true &&
+        activeSlugs.includes((p.category_slug || "").toLowerCase())
+      );
+    }
+
     async function fetchStoreData() {
       try {
-        // 1. Categories fetch karein
         const { data: catData, error: catError } = await supabaseClient
           .from("categories")
           .select("*")
           .order("name", { ascending: true });
 
-        if (catError) throw catError;
+        if (!catError && catData && catData.length > 0) {
+          allCategories = catData;
+        }
 
-        // 2. Sirf ACTIVE (visible) products fetch karein
         const { data: prodData, error: prodError } = await supabaseClient
           .from("products")
           .select("*")
           .eq("is_active", true)
           .order("created_at", { ascending: false });
 
-        if (prodError) throw prodError;
-
-        allCategories = catData || [];
-
-        // 3. Sirf ACTIVE categories ke slugs nikaalein (jo disabled ya coming_soon na hon)
-        const activeCategorySlugs = allCategories
-          .filter(cat => cat.is_active === true && cat.coming_soon !== true)
-          .map(cat => (cat.slug || "").toLowerCase());
-
-        // 4. Sirf wohi products rakhein jinki category active hai
-        allProducts = (prodData || []).filter(product =>
-          activeCategorySlugs.includes((product.category_slug || "").toLowerCase())
-        );
+        if (!prodError && prodData && prodData.length > 0) {
+          filterAndSetProducts(prodData);
+        } else {
+          filterAndSetProducts(DEFAULT_PRODUCTS);
+        }
 
         renderCategories();
         renderProducts();
       } catch (err) {
-        console.error("Supabase Error:", err);
-        document.getElementById("productsGrid").innerHTML =
-          `<p class="col-span-full text-center text-red-500 py-8">Error loading products. Check console.</p>`;
+        console.warn("Using fallback data because Supabase is not ready:", err);
       }
     }
 
