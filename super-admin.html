@@ -20,7 +20,7 @@
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center font-bold text-xl">👑</div>
       <div>
-        <h1 class="font-serif text-xl sm:text-2xl font-bold text-white">KHM Bedding — Master Console</h1>
+        <h1 class="font-serif text-xl sm:text-2xl font-bold text-white">Master Super Admin Console</h1>
         <p class="text-[11px] text-amber-400/80 font-mono uppercase font-semibold">100% Supabase Cloud Synced</p>
       </div>
     </div>
@@ -31,6 +31,35 @@
   </header>
 
   <main class="max-w-6xl mx-auto w-full my-8 space-y-8">
+
+    <!-- STORE BRANDING, HELPLINE & DELIVERY TARIFF -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-amber-400 font-bold block">GLOBAL STORE IDENTITY</span>
+          <h2 class="font-serif text-lg font-bold text-white">Website Name, Helpline &amp; Delivery Tariff</h2>
+        </div>
+        <span id="siteInfoStatus" class="text-[10px] font-mono text-emerald-400">● Cloud Ready</span>
+      </div>
+      <form onsubmit="saveSiteInfo(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1.5 font-semibold">Website Name</label>
+          <input type="text" id="cfgSiteName" required placeholder="KHM BEDDING" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1.5 font-semibold">Helpline / WhatsApp (0304...)</label>
+          <input type="text" id="cfgPhone" required placeholder="03049141244" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1.5 font-semibold">Fixed Delivery Tariff Text</label>
+          <input type="text" id="cfgDeliveryText" required placeholder="Rs. 150 to Rs. 350 per package" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white outline-none focus:border-amber-400" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold uppercase tracking-wider">
+          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save Settings
+        </button>
+      </form>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- HERO SLIDER -->
       <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
@@ -39,7 +68,7 @@
             <span class="text-[10px] font-mono uppercase text-amber-400 font-bold block">FRONT PAGE HERO SLIDER</span>
             <h2 class="font-serif text-lg font-bold text-white">Blue Section Swipe Images</h2>
           </div>
-          <span id="sliderCountBadge" class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-400 font-mono text-[10px]">0 Images</span>
+          <span id="sliderCountBadge" class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-400 font-mono text-[10px]">1 Image</span>
         </div>
         <div id="heroSliderPreviewList" class="grid grid-cols-3 gap-2"></div>
         <div class="space-y-3 text-xs">
@@ -48,7 +77,7 @@
             <i class="fa-solid fa-plus"></i><span>Add More Images (Multi-Select)</span>
           </button>
           <button onclick="clearHeroSlider()" class="w-full py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/50 font-bold uppercase text-[11px]">
-            <i class="fa-solid fa-trash-can mr-1"></i> Clear All &amp; Reset
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset to Default Image
           </button>
         </div>
       </div>
@@ -95,6 +124,8 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const DEFAULT_HERO_IMG = "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&auto=format&fit=crop&q=80";
+
     const CATEGORIES_META = [
       { id: 'bedsheets', name: 'Luxury Bedsheets' }, { id: 'baby-shoes', name: 'Baby Shoes' },
       { id: 'clothes', name: 'Cotton Garments' }, { id: 'premium-clothes', name: 'Premium Couture' },
@@ -103,7 +134,7 @@
     ];
 
     let comingSoonMap = {};
-    let heroSliderImages = [];
+    let heroSliderImages = [DEFAULT_HERO_IMG];
     let merchants = [];
 
     function compressSliderImage(file, maxWidth, callback) {
@@ -126,18 +157,37 @@
     async function loadStoreSettings() {
       const { data, error } = await supabaseClient.from('store_settings').select('*');
       if (error) console.error(error);
+
+      let siteInfo = {
+        site_name: "KHM BEDDING",
+        phone: "03049141244",
+        delivery_text: "Rs. 150 to Rs. 350 per package"
+      };
+
       if (data) {
         const s = data.find(r => r.key === 'hero_slider');
-        if (s && Array.isArray(s.value)) heroSliderImages = s.value;
+        if (s && Array.isArray(s.value) && s.value.length > 0) {
+          heroSliderImages = s.value;
+        }
         const c = data.find(r => r.key === 'coming_soon_cats');
         if (c && c.value) comingSoonMap = c.value;
+
+        const infoRow = data.find(r => r.key === 'site_info');
+        if (infoRow && infoRow.value) {
+          siteInfo = { ...siteInfo, ...infoRow.value };
+        }
       }
+
+      document.getElementById('cfgSiteName').value = siteInfo.site_name;
+      document.getElementById('cfgPhone').value = siteInfo.phone;
+      document.getElementById('cfgDeliveryText').value = siteInfo.delivery_text;
+
       renderHeroSliderPreviews();
       renderCategoryControls();
     }
 
-    async function saveSettingToCloud(key, value) {
-      const statusEl = document.getElementById('syncStatus');
+    async function saveSettingToCloud(key, value, statusId = 'syncStatus') {
+      const statusEl = document.getElementById(statusId);
       if (statusEl) statusEl.innerText = "⏳ Saving...";
       const { error } = await supabaseClient
         .from('store_settings')
@@ -150,6 +200,16 @@
       }
       if (statusEl) statusEl.innerText = "✅ Saved to Cloud";
       return true;
+    }
+
+    async function saveSiteInfo(e) {
+      e.preventDefault();
+      const info = {
+        site_name: document.getElementById('cfgSiteName').value.trim() || "KHM BEDDING",
+        phone: document.getElementById('cfgPhone').value.trim() || "03049141244",
+        delivery_text: document.getElementById('cfgDeliveryText').value.trim() || "Rs. 150 to Rs. 350 per package"
+      };
+      await saveSettingToCloud('site_info', info, 'siteInfoStatus');
     }
 
     function addHeroSliderFiles(e) {
@@ -172,18 +232,18 @@
     }
 
     async function clearHeroSlider() {
-      if (confirm("Tamam slider images delete karein?")) {
-        heroSliderImages = [];
-        await saveSettingToCloud('hero_slider', []);
+      if (confirm("Reset slider to default image?")) {
+        heroSliderImages = [DEFAULT_HERO_IMG];
+        await saveSettingToCloud('hero_slider', heroSliderImages);
         renderHeroSliderPreviews();
       }
     }
 
     function renderHeroSliderPreviews() {
-      document.getElementById('sliderCountBadge').innerText = `${heroSliderImages.length} Images`;
+      document.getElementById('sliderCountBadge').innerText = `${heroSliderImages.length} Image${heroSliderImages.length === 1 ? '' : 's'}`;
       const list = document.getElementById('heroSliderPreviewList');
       if (heroSliderImages.length === 0) {
-        list.innerHTML = `<div class="col-span-3 py-6 text-center text-slate-500 text-[11px] border border-dashed border-slate-700 rounded-xl">Abhi koi custom image nahi.</div>`;
+        list.innerHTML = `<div class="col-span-3 py-6 text-center text-slate-500 text-[11px] border border-dashed border-slate-700 rounded-xl">No images. Add images below.</div>`;
         return;
       }
       list.innerHTML = heroSliderImages.map((img, i) => `
