@@ -60,6 +60,7 @@
             <span class="text-[10px] font-mono uppercase text-amber-400 font-bold block">DEPARTMENT VISIBILITY</span>
             <h2 class="font-serif text-lg font-bold text-white">Category "Coming Soon" Control</h2>
           </div>
+          <span id="syncStatus" class="text-[10px] font-mono text-emerald-400">● Cloud Ready</span>
         </div>
         <div id="categoryControlList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
       </div>
@@ -123,7 +124,8 @@
     }
 
     async function loadStoreSettings() {
-      const { data } = await supabaseClient.from('store_settings').select('*');
+      const { data, error } = await supabaseClient.from('store_settings').select('*');
+      if (error) console.error(error);
       if (data) {
         const s = data.find(r => r.key === 'hero_slider');
         if (s && Array.isArray(s.value)) heroSliderImages = s.value;
@@ -135,7 +137,19 @@
     }
 
     async function saveSettingToCloud(key, value) {
-      await supabaseClient.from('store_settings').upsert({ key, value, updated_at: new Date().toISOString() });
+      const statusEl = document.getElementById('syncStatus');
+      if (statusEl) statusEl.innerText = "⏳ Saving...";
+      const { error } = await supabaseClient
+        .from('store_settings')
+        .upsert({ key: key, value: value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+
+      if (error) {
+        if (statusEl) statusEl.innerText = "❌ Error";
+        alert("Supabase Error: " + error.message);
+        return false;
+      }
+      if (statusEl) statusEl.innerText = "✅ Saved to Cloud";
+      return true;
     }
 
     function addHeroSliderFiles(e) {
@@ -187,9 +201,9 @@
           <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between gap-2">
             <div>
               <div class="font-bold text-white">${c.name}</div>
-              <div class="text-[10px] ${isCS ? 'text-amber-400' : 'text-emerald-400'} font-mono">${isCS ? 'COMING SOON' : 'LIVE'}</div>
+              <div class="text-[10px] ${isCS ? 'text-amber-400' : 'text-emerald-400'} font-mono">${isCS ? 'COMING SOON (HIDDEN)' : 'LIVE & VISIBLE'}</div>
             </div>
-            <button onclick="toggleCategoryComingSoon('${c.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold ${isCS ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'}">
+            <button onclick="toggleCategoryComingSoon('${c.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold ${isCS ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'}">
               ${isCS ? 'Make Visible' : 'Set Coming Soon'}
             </button>
           </div>`;
@@ -198,8 +212,8 @@
 
     async function toggleCategoryComingSoon(catId) {
       comingSoonMap[catId] = !comingSoonMap[catId];
-      await saveSettingToCloud('coming_soon_cats', comingSoonMap);
       renderCategoryControls();
+      await saveSettingToCloud('coming_soon_cats', comingSoonMap);
     }
 
     async function loadMerchants() {
