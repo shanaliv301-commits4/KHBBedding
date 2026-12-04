@@ -544,7 +544,6 @@
     let comingSoonCats = {};
 
     async function loadCloudStore() {
-      // 1. Load Hero Slider & Coming Soon from Supabase
       try {
         const { data: settings } = await supabaseClient.from('store_settings').select('*');
         if (settings) {
@@ -555,11 +554,11 @@
           const csRow = settings.find(s => s.key === 'coming_soon_cats');
           if (csRow && csRow.value) {
             comingSoonCats = csRow.value;
+            applyComingSoonBadges();
           }
         }
       } catch (e) {}
 
-      // 2. Load Products from Supabase
       allProducts = [...DEFAULT_PRODUCTS];
       try {
         const { data, error } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
@@ -583,6 +582,24 @@
       renderProducts();
     }
 
+    function applyComingSoonBadges() {
+      document.querySelectorAll('.cat-pill, .dept-btn').forEach(btn => {
+        const onclickAttr = btn.getAttribute('onclick') || '';
+        const match = onclickAttr.match(/filterCategory\('([^']+)'\)/);
+        if (match && match[1] !== 'all') {
+          const catId = match[1];
+          if (comingSoonCats[catId]) {
+            if (!btn.querySelector('.cs-badge')) {
+              const badge = document.createElement('span');
+              badge.className = 'cs-badge ml-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase';
+              badge.innerText = 'Coming Soon';
+              btn.appendChild(badge);
+            }
+          }
+        }
+      });
+    }
+
     function initHeroSlider(images) {
       let slideIndex = 0;
       const track = document.getElementById('heroSliderTrack');
@@ -603,6 +620,8 @@
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const filtered = allProducts.filter(p => {
+        if (comingSoonCats[p.category]) return false;
+
         const matchCat = currentCategory === 'all' || p.category === currentCategory;
         const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
         let matchBudget = true;
