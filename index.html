@@ -3,253 +3,828 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHM Bedding — Store</title>
+  <title>KHM Bedding — Authentic Comfort, Direct from Makers</title>
+  <meta name="description" content="Pakistan's premier multi-category direct-to-consumer lifestyle hub. Certified 400TC bedding, handmade Multani heritage crafts, baby footwear, cotton garments, and desi organics." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0B63E5',
+              dark: '#0645A3',
+              light: '#F0F5FF',
+              yellow: '#FFD100',
+              green: '#10B981',
+              pink: '#EC4899'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8F9FF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="antialiased min-h-screen flex flex-col">
 
-  <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
-      <div class="flex items-center gap-3">
-        <div class="bg-blue-600 text-white font-bold px-3 py-2 rounded-lg">KHM</div>
-        <div>
-          <h1 class="font-bold text-lg text-blue-900">KHM BEDDING</h1>
-          <p class="text-xs text-gray-500">PREMIUM LIFESTYLE</p>
-        </div>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#0645A3] text-white text-[11px] font-medium py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1"><i class="fa-solid fa-truck-fast text-brand-yellow"></i> Cash on Delivery All Over Pakistan</span>
+        <span class="hidden sm:flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-400"></i> 100% Verified Authenticity Guarantee</span>
       </div>
-      <input
-        id="searchInput"
-        type="text"
-        placeholder="Search luxury bedsheets, bridal sets, kids wear..."
-        class="w-full sm:w-96 border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
+      <div class="flex items-center gap-4">
+        <a href="#track" onclick="openTrackModal()" class="hover:underline">Track Order</a>
+        <span class="text-white/40">|</span>
+        <a href="admin.html" class="hover:underline">Client Partner Portal</a>
+        <span class="text-white/40">|</span>
+        <a href="https://wa.me/923049141244" target="_blank" class="font-bold text-brand-yellow flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp"></i> 03049141244
+        </a>
+      </div>
     </div>
-
-    <!-- Categories Bar -->
-    <div id="categoriesContainer" class="flex flex-wrap gap-2 items-center"></div>
-
-    <!-- Budget Filter -->
-    <div class="bg-white p-4 rounded-xl shadow-sm flex flex-wrap gap-2 items-center">
-      <span class="text-sm font-semibold mr-2">Shop by Budget:</span>
-      <button onclick="setBudget('all', this)" class="budget-btn bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">All Budgets</button>
-      <button onclick="setBudget('under-2000', this)" class="budget-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">Under Rs. 2,000</button>
-      <button onclick="setBudget('2000-5000', this)" class="budget-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">Rs. 2,000 – Rs. 5,000</button>
-      <button onclick="setBudget('5000-plus', this)" class="budget-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">Rs. 5,000+ Luxury</button>
-    </div>
-
-    <!-- Banner -->
-    <div class="bg-pink-600 text-white px-5 py-3 rounded-xl font-bold flex justify-between items-center">
-      <span>⚡ TODAY'S VERIFIED BEST SELLERS</span>
-      <span class="text-xs bg-pink-500 px-2.5 py-1 rounded">SAME DAY DISPATCH</span>
-    </div>
-
-    <!-- Products Grid -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
-
   </div>
 
+  <!-- MAIN HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Logo -->
+      <a href="#" onclick="filterCategory('all')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-brand-blue text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm">
+          KHM
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base text-slate-900 block tracking-tight">KHM BEDDING</span>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-brand-blue block">PREMIUM LIFESTYLE</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-xl hidden md:flex items-center relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs"></i>
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search luxury bedsheets, bridal sets, kids wear..." class="w-full pl-9 pr-20 py-2 rounded-lg bg-slate-100 border border-slate-200 focus:bg-white focus:border-brand-blue outline-none text-xs transition-all" />
+        <button onclick="handleSearch()" class="absolute right-1.5 px-3 py-1 rounded-md bg-brand-blue text-white text-xs font-bold hover:bg-brand-dark transition-colors">
+          Search
+        </button>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="openTrackModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <i class="fa-solid fa-box-open text-slate-500"></i>
+          <span>Track</span>
+        </button>
+        <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:border-brand-blue text-xs font-bold text-slate-900 transition-colors relative">
+          <i class="fa-solid fa-cart-shopping text-brand-blue"></i>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none">0</span>
+        </button>
+        <a href="admin.html" title="Partner Login" class="w-9 h-9 rounded-full bg-brand-blue text-white flex items-center justify-center hover:bg-brand-dark transition-colors">
+          <i class="fa-solid fa-user text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative flex items-center">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-xs"></i>
+        <input type="text" id="mobileSearchInput" oninput="handleMobileSearch()" placeholder="Search bedsheets, shoes, garments..." class="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs outline-none" />
+      </div>
+    </div>
+
+    <!-- Category Navigation Strip -->
+    <div class="border-t border-slate-100 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto hide-scrollbar py-2 text-xs font-semibold">
+        <button onclick="filterCategory('all')" class="cat-pill active px-3.5 py-1.5 rounded-md bg-brand-blue text-white shrink-0 transition-colors">All Categories</button>
+        <button onclick="filterCategory('bedsheets')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Luxury Bedsheets</button>
+        <button onclick="filterCategory('baby-shoes')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Baby Shoes</button>
+        <button onclick="filterCategory('clothes')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Cotton Garments</button>
+        <button onclick="filterCategory('premium-clothes')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Premium Couture</button>
+        <button onclick="filterCategory('handmade-items')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Handmade Crafts</button>
+        <button onclick="filterCategory('desi-product')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Desi Organics</button>
+        <button onclick="filterCategory('desi-phakki')" class="cat-pill px-3.5 py-1.5 rounded-md text-slate-600 hover:bg-slate-100 shrink-0 transition-colors">Herbal Phakki</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- HERO BANNER -->
+    <section class="rounded-2xl bg-gradient-to-r from-[#0B63E5] via-[#0952C2] to-[#063B91] text-white p-6 sm:p-10 shadow-lg overflow-hidden relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-yellow text-slate-900 text-[10px] font-extrabold uppercase tracking-wider">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>KHM ASLI GUARANTEE CHALLENGE</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            Authentic Comfort, <span class="text-brand-yellow">Direct from Makers.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed">
+            Pakistan's premier multi-category direct-to-consumer lifestyle hub. Certified 400TC bedding, handmade Multani heritage crafts, pure desi oils, and organic wellness at transparent factory pricing.
+          </p>
+
+          <!-- Trust Pills -->
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 flex items-center gap-1.5">
+              <i class="fa-solid fa-box-open text-brand-yellow"></i> Open-Parcel Verification
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 flex items-center gap-1.5">
+              <i class="fa-solid fa-truck text-brand-yellow"></i> Rs. 150–350 Fixed Express Delivery
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 flex items-center gap-1.5">
+              <i class="fa-solid fa-money-bill-wave text-brand-yellow"></i> Cash on Delivery (COD)
+            </span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#bestsellers" class="px-6 py-3 rounded-xl bg-brand-yellow hover:bg-yellow-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2">
+              <span>Explore Super Deals</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="https://wa.me/923049141244" target="_blank" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-brand-blue font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+              <span>WhatsApp 03049141244</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- AUTO-SWIPE HERO SLIDER (CLOUD SYNCED) -->
+        <div class="lg:col-span-5 relative">
+          <div class="rounded-2xl overflow-hidden border-4 border-white/20 shadow-2xl relative h-64 sm:h-72 bg-slate-900">
+            <div id="heroSliderTrack" class="flex h-full transition-transform duration-700 ease-in-out">
+              <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&auto=format&fit=crop&q=80" alt="Luxury Bedding" class="w-full h-full object-cover shrink-0" />
+            </div>
+
+            <div id="heroSliderDots" class="absolute top-3 right-3 flex items-center gap-1.5 z-10"></div>
+
+            <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur p-3 rounded-xl flex items-center gap-3 text-slate-900 shadow-lg z-10">
+              <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-900">KHM CERTIFIED</div>
+                <div class="text-[11px] text-slate-500">100% Cotton &amp; Organic Guarantee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-900">Open Parcel Check</div>
+          <div class="text-[10px] text-slate-500">Check items before paying COD</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-certificate"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-900">Asli Guarantee</div>
+          <div class="text-[10px] text-slate-500">Direct from Faisalabad &amp; Multan</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-900">Fixed Delivery Tariff</div>
+          <div class="text-[10px] text-slate-500">Rs. 150 to Rs. 350 per package</div>
+        </div>
+      </div>
+      <a href="admin.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-store"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-900">Partner Portal</div>
+          <div class="text-[10px] text-slate-500">Wholesale &amp; Artisan B2B access</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- BROWSE BY DEPARTMENT -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="w-1 h-5 bg-brand-blue rounded-full"></span>
+          Browse by Department
+        </h2>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">7 VERIFIED CATEGORIES</span>
+      </div>
+
+      <div class="flex items-center gap-3 overflow-x-auto hide-scrollbar pb-2">
+        <button onclick="filterCategory('all')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border-2 border-brand-blue shadow-sm min-w-[92px] shrink-0">
+          <div class="w-12 h-12 rounded-lg bg-brand-blue text-white flex items-center justify-center text-lg">
+            <i class="fa-solid fa-border-all"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-900">All Items</span>
+        </button>
+
+        <button onclick="filterCategory('bedsheets')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Bedding" />
+          <span class="text-[11px] font-semibold text-slate-700">Luxury Bedding</span>
+        </button>
+
+        <button onclick="filterCategory('baby-shoes')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Baby Shoes" />
+          <span class="text-[11px] font-semibold text-slate-700">Baby Footwear</span>
+        </button>
+
+        <button onclick="filterCategory('clothes')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Garments" />
+          <span class="text-[11px] font-semibold text-slate-700">Cotton Garments</span>
+        </button>
+
+        <button onclick="filterCategory('premium-clothes')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Couture" />
+          <span class="text-[11px] font-semibold text-slate-700">Premium Couture</span>
+        </button>
+
+        <button onclick="filterCategory('handmade-items')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Crafts" />
+          <span class="text-[11px] font-semibold text-slate-700">Handmade Crafts</span>
+        </button>
+
+        <button onclick="filterCategory('desi-product')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Organics" />
+          <span class="text-[11px] font-semibold text-slate-700">Desi Organics</span>
+        </button>
+
+        <button onclick="filterCategory('desi-phakki')" class="dept-btn flex flex-col items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue min-w-[92px] shrink-0 transition-all">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-lg object-cover" alt="Phakki" />
+          <span class="text-[11px] font-semibold text-slate-700">Herbal Phakki</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHOP BY BUDGET -->
+    <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-tag text-rose-500"></i> Shop by Budget
+        </span>
+        <span class="text-[10px] text-slate-400 font-medium">Fast COD across all tiers</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-bold">
+        <button onclick="filterBudget('all', this)" class="budget-btn py-2.5 px-4 rounded-lg bg-brand-blue text-white transition-all">All Budgets</button>
+        <button onclick="filterBudget('under2000', this)" class="budget-btn py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Under Rs. 2,000</button>
+        <button onclick="filterBudget('2000to5000', this)" class="budget-btn py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Rs. 2,000 – Rs. 5,000</button>
+        <button onclick="filterBudget('above5000', this)" class="budget-btn py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Rs. 5,000+ Luxury</button>
+      </div>
+    </section>
+
+    <!-- TODAY'S VERIFIED BEST SELLERS -->
+    <section id="bestsellers" class="space-y-4 scroll-mt-28">
+      <div class="bg-[#EC4899] text-white px-4 py-3 rounded-xl flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight">
+          <i class="fa-solid fa-bolt text-brand-yellow"></i>
+          <span>TODAY'S VERIFIED BEST SELLERS</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/20 text-[10px] font-bold uppercase">SAME DAY DISPATCH</span>
+          <button onclick="filterCategory('all')" class="px-3 py-1 rounded-lg bg-white text-pink-600 text-xs font-extrabold hover:bg-pink-50">View All →</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- PACKED WITH VIDEO PROOF BANNER -->
+    <section class="rounded-2xl bg-[#0F2A56] text-white p-6 sm:p-8 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-brand-yellow text-slate-950 text-[10px] font-extrabold uppercase">
+          <i class="fa-solid fa-video"></i> PACKED WITH VIDEO PROOF
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Watch your order being packed before dispatch.</h2>
+        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+          Zero counterfeit risk. Every parcel ordered through KHM Bedding &amp; Lifestyle receives a direct WhatsApp packing timestamp video and invoice before hand-off to TCS, Call Courier, and Leopards.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15"><i class="fa-solid fa-shield-halved text-brand-yellow mr-1"></i> 100% Genuine Textile Seals</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15"><i class="fa-solid fa-box-open text-brand-yellow mr-1"></i> Open Parcel Verification</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15"><i class="fa-solid fa-bolt text-brand-yellow mr-1"></i> 24–48 Hours Express Delivery</span>
+        </div>
+      </div>
+      <div class="lg:col-span-5 bg-white text-slate-900 p-5 rounded-xl space-y-3 shadow-lg">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-slate-900">Direct Dispatch Line</span>
+          <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+        </div>
+        <p class="text-xs text-slate-500">Need immediate custom bridal bedding size, bulk wholesale prices, or urgent COD shipment?</p>
+        <a href="tel:03049141244" class="w-full py-3 rounded-lg bg-brand-blue hover:bg-brand-dark text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+          <i class="fa-solid fa-phone"></i>
+          <span>Call 03049141244</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- REASONS TO BUY FROM KHM -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="w-1 h-5 bg-brand-yellow rounded-full"></span>
+          Reasons to Buy from KHM
+        </h2>
+        <span class="text-[10px] font-bold text-slate-400 uppercase">UNMATCHED TRUST</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center"><i class="fa-solid fa-award"></i></div>
+          <h3 class="text-xs font-extrabold text-slate-900">100% Genuine Quality</h3>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Strict high-thread Egyptian counts, genuine hand-embroidery, and certified cold-pressed oils straight from source artisans.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-box-open"></i></div>
+          <h3 class="text-xs font-extrabold text-slate-900">Open-Parcel Check</h3>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Inspect your bedding fabric texture, shoe stitching, or herbal seals before handing cash to the courier representative.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-industry"></i></div>
+          <h3 class="text-xs font-extrabold text-slate-900">Direct Factory Rates</h3>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Eliminating middlemen markup. We deliver straight from mill looms in Faisalabad and master craftspersons in Multan.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
+          <h3 class="text-xs font-extrabold text-slate-900">WhatsApp Support</h3>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Live personalized shopping guidance, tracking lookups, and instant order placement via official helpline 03049141244.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNER PORTAL BANNER -->
+    <section class="bg-amber-50 border border-amber-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-slate-900 text-[9px] font-extrabold uppercase mb-1">ACTIVE 30-DAY PARTNER ACCESS</span>
+        <h3 class="text-sm font-extrabold text-slate-900">Are you a Retailer, Reseller, or Wedding Planner?</h3>
+        <p class="text-xs text-slate-600">Access the client partner portal (admin.html) to unlock bulk volume tiers, direct factory invoice downloads, and custom stitching batches.</p>
+      </div>
+      <a href="admin.html" class="px-5 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold shrink-0 transition-colors flex items-center gap-2">
+        <i class="fa-solid fa-store"></i>
+        <span>Enter Partner Portal</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded bg-brand-blue text-white flex items-center justify-center font-extrabold">KHM</div>
+          <span class="font-extrabold text-sm text-slate-900">BEDDING</span>
+        </div>
+        <p class="text-slate-500 leading-relaxed">Pakistan's trusted destination for high-thread-count luxury bedsheets, traditional crafts, organic provisions, and quality apparel delivered right to your doorstep.</p>
+        <div class="font-bold text-slate-700">Helpline: <a href="tel:03049141244" class="text-brand-blue">03049141244</a></div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-extrabold text-slate-900">Popular Departments</h4>
+        <ul class="space-y-1.5 text-slate-500">
+          <li><a href="#bestsellers" onclick="filterCategory('bedsheets')" class="hover:text-brand-blue">Luxury Bedsheets &amp; Sets</a></li>
+          <li><a href="#bestsellers" onclick="filterCategory('clothes')" class="hover:text-brand-blue">Cotton Garments &amp; Apparel</a></li>
+          <li><a href="#bestsellers" onclick="filterCategory('baby-shoes')" class="hover:text-brand-blue">Baby Footwear &amp; Booties</a></li>
+          <li><a href="#bestsellers" onclick="filterCategory('handmade-items')" class="hover:text-brand-blue">Multani &amp; Sindhi Crafts</a></li>
+          <li><a href="#bestsellers" onclick="filterCategory('desi-product')" class="hover:text-brand-blue">Pure Desi Organics</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-extrabold text-slate-900">Customer Care</h4>
+        <ul class="space-y-1.5 text-slate-500">
+          <li><a href="#track" onclick="openTrackModal()" class="hover:text-brand-blue">Track Your Parcel</a></li>
+          <li><a href="admin.html" class="hover:text-brand-blue">Wholesale &amp; Client Partner</a></li>
+          <li><a href="https://wa.me/923049141244" class="hover:text-brand-blue">Shipping &amp; Delivery Terms</a></li>
+          <li><a href="https://wa.me/923049141244" class="hover:text-brand-blue">Exchange &amp; Return Policy</a></li>
+          <li><a href="https://wa.me/923049141244" class="hover:text-brand-blue">Contact &amp; WhatsApp Support</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-extrabold text-slate-900">Payment &amp; Trust</h4>
+        <p class="text-slate-500">Pay conveniently with Cash on Delivery (COD) across 150+ cities or via secure digital transfers.</p>
+        <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+          <span class="px-2 py-1 rounded bg-slate-100 text-slate-700">COD Pakistan</span>
+          <span class="px-2 py-1 rounded bg-slate-100 text-slate-700">JazzCash</span>
+          <span class="px-2 py-1 rounded bg-slate-100 text-slate-700">Easypaisa</span>
+          <span class="px-2 py-1 rounded bg-slate-100 text-slate-700">Bank Transfer</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-100 py-4 px-4 sm:px-6 text-[11px] text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© 2025 KHM Bedding &amp; Lifestyle Store. All Rights Reserved.</span>
+        <span class="text-emerald-600 font-bold flex items-center gap-1"><i class="fa-solid fa-shield-check"></i> 100% Secure Checkout</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-IN CART DRAWER -->
+  <div id="cartDrawerOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-brand-blue text-white p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-sm">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Your KHM Bag</span>
+        <span id="drawerCountBadge" class="px-2 py-0.5 rounded-full bg-brand-yellow text-slate-950 text-[10px]">0 Items</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="text-white/80 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <!-- Checkout Form & Summary -->
+    <div class="border-t border-slate-200 p-4 bg-slate-50 space-y-3 text-xs">
+      <div class="space-y-1">
+        <div class="flex justify-between text-slate-600">
+          <span>Items Subtotal:</span>
+          <span id="cartSubtotal" class="font-bold text-slate-900">Rs. 0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Estimated Shipping (Independent Tariff):</span>
+          <span id="cartDelivery" class="font-bold text-slate-900">Rs. 0</span>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1 border-t border-slate-200">
+          <span>Total Payable (COD):</span>
+          <span id="cartGrandTotal" class="text-brand-blue">Rs. 0</span>
+        </div>
+      </div>
+
+      <div class="p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-semibold flex items-center gap-1.5">
+        <i class="fa-solid fa-box-open"></i> Open-parcel inspection allowed on delivery.
+      </div>
+
+      <div class="space-y-2">
+        <input type="text" id="custName" placeholder="Your Full Name *" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-brand-blue" />
+        <input type="tel" id="custPhone" placeholder="WhatsApp / Mobile Number *" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-brand-blue" />
+        <input type="text" id="custCity" placeholder="City &amp; Complete Address *" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-brand-blue" />
+      </div>
+
+      <button onclick="placeOrderWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span>Place Order via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC (100% SUPABASE CLOUD SYNCED) -->
   <script>
     const SUPABASE_URL = "https://yyapzlhdnyduonrekiwe.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5YXB6bGhkbnlkdW9ucmVraXdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzODA3MDYsImV4cCI6MjEwOTk1NjcwNn0.YMdQBz0h9sekPQV-crgmRHrGl96RfNj0xymXD6r4rBE";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Fallback Categories (Taake website kabhi khali na dikhe)
-    const DEFAULT_CATEGORIES = [
-      { name: "Luxury Bedsheets", slug: "luxury-bedsheets", is_active: false, coming_soon: true },
-      { name: "Baby Shoes", slug: "baby-shoes", is_active: false, coming_soon: true },
-      { name: "Cotton Garments", slug: "cotton-garments", is_active: false, coming_soon: true },
-      { name: "Premium Couture", slug: "premium-couture", is_active: false, coming_soon: true },
-      { name: "Handmade Crafts", slug: "handmade-crafts", is_active: false, coming_soon: true },
-      { name: "Desi Organics", slug: "desi-organics", is_active: true, coming_soon: false },
-      { name: "Herbal Phakki", slug: "herbal-phakki", is_active: true, coming_soon: false }
-    ];
-
-    // Fallback Products (Sirf active categories ki products)
     const DEFAULT_PRODUCTS = [
-      {
-        title: "Organic Multani Herbal Phakki 300g",
-        category_slug: "herbal-phakki",
-        price: 950,
-        original_price: 1250,
-        image_url: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80",
-        is_active: true
-      },
-      {
-        title: "Cold-Pressed Pure Mustard Seed Oil 1L",
-        category_slug: "desi-organics",
-        price: 950,
-        original_price: 1200,
-        image_url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&q=80",
-        is_active: true
-      }
+      { id: "p1", title: "Royal 400TC Egyptian Cotton Comforter Set", category: "bedsheets", price: 8450, oldPrice: 10500, delivery_fee: 250, badge: "20% OFF", badgeColor: "bg-emerald-500", image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500&auto=format&fit=crop&q=80", desc: "Pure 400TC Egyptian cotton sateen finish." },
+      { id: "p2", title: "Hand-Knitted Merino Baby Booties", category: "baby-shoes", price: 1650, oldPrice: 2000, delivery_fee: 180, badge: "18% OFF", badgeColor: "bg-emerald-500", image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&auto=format&fit=crop&q=80", desc: "Soft merino wool with non-slip sole." },
+      { id: "p3", title: "Organic Multani Herbal Phakki 300g", category: "desi-phakki", price: 950, oldPrice: 1250, delivery_fee: 150, badge: "BEST SELLER", badgeColor: "bg-rose-500", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&auto=format&fit=crop&q=80", desc: "Stone-ground 14 natural digestive herbs." },
+      { id: "p4", title: "Midnight Blossom Velvet Quilt Cover", category: "premium-clothes", price: 5950, oldPrice: 7500, delivery_fee: 300, badge: "POPULAR", badgeColor: "bg-amber-500", image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=500&auto=format&fit=crop&q=80", desc: "Luxury velvet bridal collection." },
+      { id: "p5", title: "Hand-Block Cambric Pure Cotton Kurta", category: "clothes", price: 3200, oldPrice: 4250, delivery_fee: 200, badge: "25% OFF", badgeColor: "bg-emerald-500", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&auto=format&fit=crop&q=80", desc: "Breathable 100% combed cotton." },
+      { id: "p6", title: "Authentic Multani Ralli Patchwork Quilt", category: "handmade-items", price: 6800, oldPrice: 8500, delivery_fee: 350, badge: "HERITAGE", badgeColor: "bg-purple-600", image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=500&auto=format&fit=crop&q=80", desc: "Hand-stitched by Multan artisans." },
+      { id: "p7", title: "Cold-Pressed Pure Mustard Seed Oil 1L", category: "desi-product", price: 950, oldPrice: 1200, delivery_fee: 180, badge: "ORGANIC", badgeColor: "bg-emerald-600", image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&auto=format&fit=crop&q=80", desc: "100% pure wood-pressed sarson oil." },
+      { id: "p8", title: "Pastel Blossom 300TC King Bedsheet Set", category: "bedsheets", price: 4200, oldPrice: 6000, delivery_fee: 220, badge: "30% OFF", badgeColor: "bg-emerald-500", image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500&auto=format&fit=crop&q=80", desc: "Includes 1 King sheet + 2 pillow covers." },
+      { id: "p9", title: "Toddler Handcrafted Peshawari Chappal", category: "baby-shoes", price: 1890, oldPrice: 2400, delivery_fee: 180, badge: "NEW", badgeColor: "bg-brand-yellow text-slate-900", image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500&auto=format&fit=crop&q=80", desc: "Soft cushioned leather sole for kids." },
+      { id: "p10", title: "Raw Forest Sidr Berry Honey 500g", category: "desi-product", price: 2150, oldPrice: 2800, delivery_fee: 180, badge: "PURE RAW", badgeColor: "bg-emerald-600", image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&auto=format&fit=crop&q=80", desc: "Unfiltered pure Sidr honey." }
     ];
 
-    let allCategories = [...DEFAULT_CATEGORIES];
     let allProducts = [];
-    let selectedCategory = "all";
-    let selectedBudget = "all";
-    let searchQuery = "";
+    let currentCategory = 'all';
+    let currentBudget = 'all';
+    let searchQuery = '';
+    let cart = [];
+    let comingSoonCats = {};
 
-    document.addEventListener("DOMContentLoaded", () => {
-      // Pehle default data render karein taake screen foran load ho
-      filterAndSetProducts(DEFAULT_PRODUCTS);
-      renderCategories();
-      renderProducts();
-
-      // Phir background mein Supabase se live data check karein
-      fetchStoreData();
-
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        searchQuery = e.target.value.toLowerCase();
-        renderProducts();
-      });
-    });
-
-    function filterAndSetProducts(rawProducts) {
-      const activeSlugs = allCategories
-        .filter(cat => cat.is_active === true && cat.coming_soon !== true)
-        .map(cat => (cat.slug || "").toLowerCase());
-
-      allProducts = (rawProducts || []).filter(p =>
-        p.is_active === true &&
-        activeSlugs.includes((p.category_slug || "").toLowerCase())
-      );
+    function normalizeCategory(cat) {
+      if (!cat) return 'bedsheets';
+      const c = String(cat).toLowerCase().trim();
+      if (c.includes('bedsheet') || c.includes('bedding')) return 'bedsheets';
+      if (c.includes('baby') || c.includes('shoe')) return 'baby-shoes';
+      if (c.includes('premium') || c.includes('couture')) return 'premium-clothes';
+      if (c.includes('cloth') || c.includes('garment')) return 'clothes';
+      if (c.includes('handmade') || c.includes('craft')) return 'handmade-items';
+      if (c.includes('phakki') || c.includes('herbal')) return 'desi-phakki';
+      if (c.includes('desi') || c.includes('organic')) return 'desi-product';
+      return c.replace(/\s+/g, '-');
     }
 
-    async function fetchStoreData() {
+    async function loadCloudStore() {
       try {
-        const { data: catData, error: catError } = await supabaseClient
-          .from("categories")
-          .select("*")
-          .order("name", { ascending: true });
-
-        if (!catError && catData && catData.length > 0) {
-          allCategories = catData;
+        const { data: settings } = await supabaseClient.from('store_settings').select('*');
+        if (settings) {
+          const sliderRow = settings.find(s => s.key === 'hero_slider');
+          if (sliderRow && Array.isArray(sliderRow.value) && sliderRow.value.length > 0) {
+            initHeroSlider(sliderRow.value);
+          }
+          const csRow = settings.find(s => s.key === 'coming_soon_cats');
+          if (csRow && csRow.value) {
+            comingSoonCats = csRow.value;
+            applyComingSoonBadges();
+          }
         }
+      } catch (e) {}
 
-        const { data: prodData, error: prodError } = await supabaseClient
-          .from("products")
-          .select("*")
-          .eq("is_active", true)
-          .order("created_at", { ascending: false });
-
-        if (!prodError && prodData && prodData.length > 0) {
-          filterAndSetProducts(prodData);
-        } else {
-          filterAndSetProducts(DEFAULT_PRODUCTS);
+      allProducts = [...DEFAULT_PRODUCTS];
+      try {
+        const { data, error } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+        if (!error && data && data.length > 0) {
+          const cloudItems = data.map(d => ({
+            id: d.id,
+            title: d.title,
+            category: normalizeCategory(d.category),
+            price: Number(d.price) || 1500,
+            oldPrice: Math.round((Number(d.price) || 1500) * 1.2),
+            delivery_fee: Number(d.delivery_fee) || 250,
+            badge: "VERIFIED",
+            badgeColor: "bg-brand-blue",
+            image: d.image_url,
+            desc: d.description || "Verified KHM Bedding product."
+          }));
+          allProducts = [...cloudItems, ...allProducts];
         }
+      } catch (e) {}
 
-        renderCategories();
-        renderProducts();
-      } catch (err) {
-        console.warn("Using fallback data because Supabase is not ready:", err);
+      renderProducts();
+    }
+
+    function applyComingSoonBadges() {
+      document.querySelectorAll('.cat-pill, .dept-btn').forEach(btn => {
+        const onclickAttr = btn.getAttribute('onclick') || '';
+        const match = onclickAttr.match(/filterCategory\('([^']+)'\)/);
+        if (match && match[1] !== 'all') {
+          const catId = match[1];
+          if (comingSoonCats[catId]) {
+            if (!btn.querySelector('.cs-badge')) {
+              const badge = document.createElement('span');
+              badge.className = 'cs-badge ml-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase';
+              badge.innerText = 'Coming Soon';
+              btn.appendChild(badge);
+            }
+          }
+        }
+      });
+    }
+
+    function initHeroSlider(images) {
+      let slideIndex = 0;
+      const track = document.getElementById('heroSliderTrack');
+      const dots = document.getElementById('heroSliderDots');
+      track.innerHTML = images.map(src => `<img src="${src}" class="w-full h-full object-cover shrink-0" />`).join('');
+      if (images.length > 1) {
+        dots.innerHTML = images.map((_, i) => `<span class="hero-dot w-2 h-2 rounded-full ${i === 0 ? 'bg-brand-yellow w-4' : 'bg-white/60'} transition-all"></span>`).join('');
+        setInterval(() => {
+          slideIndex = (slideIndex + 1) % images.length;
+          track.style.transform = `translateX(-${slideIndex * 100}%)`;
+          document.querySelectorAll('.hero-dot').forEach((d, idx) => {
+            d.className = `hero-dot h-2 rounded-full transition-all ${idx === slideIndex ? 'bg-brand-yellow w-4' : 'bg-white/60 w-2'}`;
+          });
+        }, 3000);
       }
-    }
-
-    function renderCategories() {
-      const container = document.getElementById("categoriesContainer");
-      let html = `
-        <button onclick="setCategory('all')" class="px-4 py-2 rounded-lg text-sm font-medium ${
-          selectedCategory === "all" ? "bg-blue-600 text-white" : "bg-white text-gray-700 border"
-        }">
-          All Items
-        </button>
-      `;
-
-      allCategories.forEach(cat => {
-        const isDisabled = !cat.is_active || cat.coming_soon;
-        if (isDisabled) {
-          html += `
-            <button disabled class="px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-400 cursor-not-allowed flex items-center gap-2 border">
-              <span>${cat.name}</span>
-              <span class="text-[10px] bg-yellow-400 text-black font-bold px-1.5 py-0.5 rounded">COMING SOON</span>
-            </button>
-          `;
-        } else {
-          html += `
-            <button onclick="setCategory('${cat.slug}')" class="px-4 py-2 rounded-lg text-sm font-medium ${
-              selectedCategory === cat.slug ? "bg-blue-600 text-white" : "bg-white text-gray-700 border hover:bg-gray-50"
-            }">
-              ${cat.name}
-            </button>
-          `;
-        }
-      });
-
-      container.innerHTML = html;
-    }
-
-    function setCategory(slug) {
-      selectedCategory = slug;
-      renderCategories();
-      renderProducts();
-    }
-
-    function setBudget(budget, btnElement) {
-      selectedBudget = budget;
-      document.querySelectorAll(".budget-btn").forEach(btn => {
-        btn.classList.remove("bg-blue-600", "text-white");
-        btn.classList.add("bg-gray-100", "text-gray-700");
-      });
-      btnElement.classList.remove("bg-gray-100", "text-gray-700");
-      btnElement.classList.add("bg-blue-600", "text-white");
-      renderProducts();
     }
 
     function renderProducts() {
-      const grid = document.getElementById("productsGrid");
+      const grid = document.getElementById('productGrid');
+      const filtered = allProducts.filter(p => {
+        const normCat = normalizeCategory(p.category);
+        if (comingSoonCats[normCat]) return false;
 
-      const filtered = allProducts.filter(product => {
-        const matchesCat =
-          selectedCategory === "all" ||
-          (product.category_slug || "").toLowerCase() === selectedCategory.toLowerCase();
-
-        const matchesSearch =
-          !searchQuery ||
-          (product.title || "").toLowerCase().includes(searchQuery);
-
-        let matchesBudget = true;
-        const price = Number(product.price) || 0;
-        if (selectedBudget === "under-2000") matchesBudget = price < 2000;
-        else if (selectedBudget === "2000-5000") matchesBudget = price >= 2000 && price <= 5000;
-        else if (selectedBudget === "5000-plus") matchesBudget = price > 5000;
-
-        return matchesCat && matchesSearch && matchesBudget;
+        const matchCat = currentCategory === 'all' || normCat === currentCategory;
+        const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
+        let matchBudget = true;
+        if (currentBudget === 'under2000') matchBudget = p.price < 2000;
+        else if (currentBudget === '2000to5000') matchBudget = p.price >= 2000 && p.price <= 5000;
+        else if (currentBudget === 'above5000') matchBudget = p.price > 5000;
+        return matchCat && matchSearch && matchBudget;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">No active products found.</p>`;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 font-semibold">Koi product nahi mila. Doosri category ya budget check karein.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(product => `
-        <div class="bg-white border rounded-xl p-4 shadow-sm flex flex-col justify-between">
-          <div>
-            <img
-              src="${product.image_url || 'https://via.placeholder.com/300x200?text=No+Image'}"
-              alt="${product.title}"
-              class="w-full h-48 object-cover rounded-lg mb-3 bg-gray-100"
-            />
-            <p class="text-xs text-gray-400 uppercase font-semibold">${product.category_slug || ''}</p>
-            <h3 class="font-semibold text-gray-800 text-sm mt-1">${product.title}</h3>
-            <div class="mt-2 flex items-center gap-2">
-              <span class="text-blue-600 font-bold">Rs. ${Number(product.price).toLocaleString()}</span>
-              ${
-                product.original_price
-                  ? `<span class="text-gray-400 line-through text-xs">Rs. ${Number(product.original_price).toLocaleString()}</span>`
-                  : ""
-              }
+      grid.innerHTML = filtered.map(p => {
+        const oldP = p.oldPrice || Math.round(p.price * 1.25);
+        const saveP = oldP - p.price;
+        const delFee = p.delivery_fee || 200;
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 hover:border-brand-blue hover:shadow-lg transition-all p-3 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase text-white ${p.badgeColor || 'bg-emerald-500'}">${p.badge || 'VERIFIED'}</span>
+              </div>
+              <div class="relative rounded-lg overflow-hidden bg-slate-100 h-44 mb-3">
+                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">${p.category.replace('-', ' ')}</div>
+              <h3 class="text-xs font-extrabold text-slate-900 mt-0.5 line-clamp-2 min-h-[32px]">${p.title}</h3>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span class="text-sm font-extrabold text-brand-blue">Rs. ${Number(p.price).toLocaleString()}</span>
+                <span class="text-[10px] text-slate-400 line-through">Rs. ${Number(oldP).toLocaleString()}</span>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-[10px]">
+                <span class="text-amber-600 font-bold"><i class="fa-solid fa-truck-fast"></i> Rs. ${delFee}</span>
+                <span class="text-emerald-600 font-bold">Save Rs. ${Number(saveP).toLocaleString()}</span>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5 pt-2 border-t border-slate-100">
+              <button onclick="addToCart('${p.id}')" class="w-full py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+              </button>
+              <button onclick="quickWhatsApp('${p.title}', ${p.price}, ${delFee})" class="w-full py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold transition-colors flex items-center justify-center gap-1">
+                <i class="fa-brands fa-whatsapp"></i> Quick WhatsApp Buy
+              </button>
             </div>
           </div>
-          <button class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
-            Add to Cart
-          </button>
-        </div>
-      `).join("");
+        `;
+      }).join('');
     }
+
+    function filterCategory(cat) {
+      if (cat !== 'all' && comingSoonCats[cat]) {
+        alert("⏳ Yeh category jald aa rahi hai (Coming Soon)!");
+        return;
+      }
+      currentCategory = cat;
+      renderProducts();
+      const target = document.getElementById('bestsellers');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function filterBudget(budget, btn) {
+      currentBudget = budget;
+      document.querySelectorAll('.budget-btn').forEach(b => {
+        b.className = "budget-btn py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all";
+      });
+      btn.className = "budget-btn py-2.5 px-4 rounded-lg bg-brand-blue text-white transition-all";
+      renderProducts();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value;
+      renderProducts();
+    }
+
+    function handleMobileSearch() {
+      searchQuery = document.getElementById('mobileSearchInput').value;
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const prod = allProducts.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+      toggleCartDrawer(true);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCountBadge').innerText = totalQty;
+      document.getElementById('drawerCountBadge').innerText = `${totalQty} Items`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-3">
+            <i class="fa-solid fa-cart-shopping text-4xl text-slate-300"></i>
+            <div class="text-sm font-bold text-slate-700">Your bag is empty</div>
+            <p class="text-xs text-slate-400">Explore our certified bedding and direct-from-maker collections.</p>
+          </div>
+        `;
+        document.getElementById('cartSubtotal').innerText = 'Rs. 0';
+        document.getElementById('cartDelivery').innerText = 'Rs. 0';
+        document.getElementById('cartGrandTotal').innerText = 'Rs. 0';
+        return;
+      }
+
+      let subtotal = 0;
+      let maxDelivery = 0;
+
+      container.innerHTML = cart.map(item => {
+        subtotal += item.price * item.qty;
+        if ((item.delivery_fee || 200) > maxDelivery) maxDelivery = item.delivery_fee || 200;
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+            <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${item.title}</div>
+              <div class="text-[11px] font-bold text-brand-blue">Rs. ${Number(item.price).toLocaleString()}</div>
+              <div class="flex items-center gap-2 mt-1">
+                <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded bg-slate-100 font-bold text-xs">-</button>
+                <span class="text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded bg-slate-100 font-bold text-xs">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').innerText = `Rs. ${subtotal.toLocaleString()}`;
+      document.getElementById('cartDelivery').innerText = `Rs. ${maxDelivery.toLocaleString()}`;
+      document.getElementById('cartGrandTotal').innerText = `Rs. ${(subtotal + maxDelivery).toLocaleString()}`;
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function quickWhatsApp(title, price, delFee) {
+      const msg = `Salam KHM Bedding! I want to order:\n*Product:* ${title}\n*Price:* Rs. ${price}\n*Delivery:* Rs. ${delFee}\n*Total:* Rs. ${price + delFee}\nPlease confirm my COD order.`;
+      window.open(`https://wa.me/923049141244?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function placeOrderWhatsApp() {
+      if (cart.length === 0) return alert("Your cart is empty!");
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value.trim();
+      if (!name || !phone || !city) return alert("Please fill your Name, Phone, and City/Address.");
+
+      const itemsText = cart.map(i => `• ${i.title} (x${i.qty}) - Rs. ${i.price * i.qty}`).join('\n');
+      const total = document.getElementById('cartGrandTotal').innerText;
+
+      const msg = `🛒 *NEW COD ORDER — KHM BEDDING*\n━━━━━━━━━━━━━━━━━━\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${city}\n\n*Items:*\n${itemsText}\n\n*Total Payable:* ${total}\n━━━━━━━━━━━━━━━━━━\nPlease confirm dispatch!`;
+      window.open(`https://wa.me/923049141244?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openTrackModal() {
+      const id = prompt("Apna Order ID ya Phone Number darj karein:");
+      if (id) {
+        window.open(`https://wa.me/923049141244?text=${encodeURIComponent('Salam! Please share tracking status for my order: ' + id)}`, '_blank');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCloudStore();
+      updateCartUI();
+    });
   </script>
 </body>
 </html>
