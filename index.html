@@ -975,5 +975,37 @@
       updateCartUI();
     });
   </script>
+
+  <!-- ANTI-INSPECT & DISABLE RIGHT-CLICK PROTECTION -->
+  <script>
+    // 1. Disable Right-Click Context Menu
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    // 2. Disable F12, Ctrl+Shift+I/J/C, Ctrl+U (View Source)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key)) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.metaKey && e.altKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.metaKey && ['U', 'u', 'S', 's'].includes(e.key)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
 </body>
 </html>
